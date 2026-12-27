@@ -32,7 +32,7 @@ function tune() {
   sign.style.left = rightHalf ? "auto" : position(frequency);
   sign.style.right = rightHalf ? 100 - parseFloat(position(frequency)) + "%" : "auto";
   sign.textContent = name;
-  tuner.setAttribute("aria-valuetext", frequency + " FM, " + name);
+  tuner.setAttribute("aria-valuetext", frequency.toFixed(1) + " FM, " + name);
   showPanels.forEach((panel, i) => panel.classList.toggle("tuned", i === found));
   return showPanels[found];
 }
@@ -47,18 +47,13 @@ tuner.addEventListener("change", () => {
 });
 
 // Scrolling over the dial turns it. Ctrl + scroll still zooms the page.
-let scrolled = 0;
 dial.addEventListener("wheel", event => {
   if (event.ctrlKey) return;
   event.preventDefault();
   const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-  scrolled += delta * (event.deltaMode === 1 ? 33 : 1); // Firefox counts in lines
-  const steps = Math.trunc(scrolled / 40);
-  scrolled -= steps * 40;
-  if (steps) {
-    tuner.stepUp(steps);
-    tune();
-  }
+  const pixels = delta * (event.deltaMode === 1 ? 33 : 1); // Firefox counts in lines
+  tuner.value = tuner.valueAsNumber + pixels / 80;
+  tune();
 }, { passive: false });
 
 // Start on the newest show.
