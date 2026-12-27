@@ -15,6 +15,11 @@
 // Where the MP3 files live: the public address of your Cloudflare R2 bucket.
 const audioFolder = "https://pub-476521ef06c24b768f1c4be89c35d287.r2.dev/";
 
+// The audio is offline while music licensing is checked. To bring it back,
+// change false to true AND turn on public access for the R2 bucket again.
+const audioOnline = false;
+const showPage = "https://www.urfonline.com/shows/8aafa3d6-b21f-4fda-ba0c-3cb4ecbc84f4";
+
 const shows = [
   {
     title: "Harry",
@@ -151,7 +156,11 @@ function makeShow(show, number) {
   }
 
   const listen = addElement(panel, "div", "show-listen");
-  if (show.audioUrl) {
+  if (!audioOnline) {
+    addElement(listen, "p", "show-date", "Audio is offline for now.");
+    const link = addElement(listen, "a", "", "Show page on URF");
+    link.href = showPage;
+  } else if (show.audioUrl) {
     listen.appendChild(makePlayer(show));
     const link = addElement(listen, "a", "", "Download show");
     link.href = show.audioUrl;
