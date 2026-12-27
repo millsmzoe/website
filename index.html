@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zoe | Engineering and radio</title>
+  <meta name="description" content="Portfolio of a mechanical engineering with robotics student and radio presenter.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- The header is the same on every page. If you change it, change all five. -->
+  <header class="site-header">
+    <a class="brand" href="index.html">Zoe</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="radio.html">Radio</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="hero">
+      <h1>Engineering meets creativity.</h1>
+      <p class="lead">I'm Zoe. I study mechanical engineering with robotics at the University of Sussex, and I host ZoeOnZoe, a radio show on University Radio Falmer.</p>
+      <p class="actions">
+        <a class="button" href="projects.html">See my projects</a>
+        <a class="button button-outline" href="radio.html">See the shows</a>
+        <a class="button button-outline" href="cv.html">Read my CV</a>
+      </p>
+    </section>
+
+    <section class="radio radio-panel">
+      <div class="stripes"></div>
+      <h2>Latest from ZoeOnZoe</h2>
+      <!-- Filled in by js/shows.js with the two newest shows. -->
+      <div id="latest-shows" class="shows">
+        <p>Turn on JavaScript to see the latest shows.</p>
+      </div>
+      <p><a href="radio.html">All shows</a></p>
+    </section>
+
+    <section>
+      <h2>Featured projects</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>OpenG1 Humanoid Robot</h3>
+          <p>A 3D-printable robot with a porous, bone-inspired structure. I made free-body diagrams for the whole robot and programmed a motor controller to test actuators.</p>
+        </article>
+        <article class="card">
+          <h3>Sussex Racing</h3>
+          <p>Helping to design the steering system, and testing the impact attenuator and thermal insulators with the team.</p>
+        </article>
+      </div>
+      <p><a href="projects.html">All projects</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Zoe</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/shows.js"></script>
+</body>
+</html>

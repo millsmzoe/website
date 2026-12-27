@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZoeOnZoe | Radio</title>
+  <meta name="description" content="ZoeOnZoe, a radio show on University Radio Falmer: the shows.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="radio">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- The header is the same on every page. If you change it, change all five. -->
+  <header class="site-header">
+    <a class="brand" href="index.html">Zoe</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="radio.html" aria-current="page">Radio</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- The radio tuning dial across the top of this page -->
+  <div class="dial" aria-hidden="true">
+    <div class="dial-numbers"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+    <div class="dial-needle"></div>
+    <div class="dial-sign">On air</div>
+  </div>
+
+  <main id="content">
+    <section class="hero">
+      <h1>ZoeOnZoe</h1>
+      <p class="lead">My show on University Radio Falmer. <span class="placeholder">Add a short description.</span></p>
+      <p><a href="https://www.urfonline.com/shows/8aafa3d6-b21f-4fda-ba0c-3cb4ecbc84f4">Show page on URF</a></p>
+    </section>
+
+    <section>
+      <h2>The shows</h2>
+      <!-- Filled in by js/shows.js. Add new shows in that file, not here. -->
+      <div id="show-list" class="shows">
+        <p>Turn on JavaScript to see the shows.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Zoe</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/shows.js"></script>
+</body>
+</html>
