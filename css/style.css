@@ -254,6 +254,8 @@ body.radio .lead { font-size: 0.95rem; border-left: 5px solid var(--red); paddin
   max-width: calc(50% - 1.4rem);
   overflow: hidden;
   text-overflow: ellipsis;
+  z-index: 1;
+  pointer-events: none;
 }
 /* A dot on the dial for each show. */
 .station { position: absolute; top: 1.5rem; width: 0.7rem; height: 0.7rem; margin-left: -0.35rem; border-radius: 50%; background: var(--accent); }
