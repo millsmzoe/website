@@ -28,10 +28,13 @@
   </header>
 
   <!-- The radio tuning dial across the top of this page -->
-  <div class="dial" aria-hidden="true">
-    <div class="dial-numbers"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
-    <div class="dial-needle"></div>
-    <div class="dial-sign">On air</div>
+  <!-- Drag, tap, scroll or use the arrow keys to tune it (js/dial.js). -->
+  <div class="dial">
+    <div class="dial-numbers" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+    <div class="dial-needle" aria-hidden="true"></div>
+    <div class="dial-sign" aria-hidden="true">On air</div>
+    <!-- 86 to 110 lines the needle up with the numbers above. -->
+    <input type="range" min="86" max="110" step="0.5" aria-label="Tune the radio to a show">
   </div>
 
   <main id="content">
@@ -56,5 +59,6 @@
 
   <script src="js/main.js"></script>
   <script src="js/shows.js"></script>
+  <script src="js/dial.js"></script>
 </body>
 </html>

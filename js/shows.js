@@ -72,6 +72,36 @@ function formatDate(date) {
   });
 }
 
+// The record shown when a show has no artwork. The @ signs are the coloured label.
+const vinylArt = `
+            #########
+        #####:::::::#####
+     ####::::::...::::::####
+   ###::::....:::::....::::###
+  ###::...::::     ::::...::###
+ ##:::..:::  @@@@@@@  :::..:::##
+###::..::  @@@@@@@@@@@  ::..::###
+##:::.::  @@@@@@@@@@@@@  ::.:::##
+##::..::  @@@@@@O@@@@@@  ::..::##
+##:::.::  @@@@@@@@@@@@@  ::.:::##
+###::..::  @@@@@@@@@@@  ::..::###
+ ##:::..:::  @@@@@@@  :::..:::##
+  ###::...::::     ::::...::###
+   ###::::....:::::....::::###
+     ####::::::...::::::####
+        #####:::::::#####
+            #########
+`.slice(1, -1);
+
+function addVinyl(parent) {
+  const record = addElement(parent, "pre", "show-art vinyl");
+  record.setAttribute("aria-hidden", "true");
+  vinylArt.split(/(@[@O]*@)/).forEach((part, i) => {
+    if (i % 2) addElement(record, "span", "label", part);
+    else record.append(part);
+  });
+}
+
 // A play button, progress bar and time, coloured to match the show.
 function formatTime(seconds) {
   const whole = Math.floor(seconds || 0);
@@ -139,9 +169,7 @@ function makeShow(show, number) {
     image.src = show.artwork;
     image.alt = "";
   } else {
-    const sleeve = addElement(panel, "div", "show-art vinyl");
-    sleeve.setAttribute("aria-hidden", "true");
-    addElement(sleeve, "span", "record");
+    addVinyl(panel);
   }
 
   addElement(panel, "p", "show-number", "Show " + String(number).padStart(2, "0"));
