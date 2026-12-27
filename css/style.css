@@ -96,7 +96,7 @@ main, .site-footer {
   .site-header nav ul { column-gap: 0.75rem; }
   .site-header nav a { display: inline-block; padding: 0.5rem 0; } /* easier to tap */
   .theme { padding: 0.5rem; }
-  .actions { flex-direction: column; } /* full-width buttons */
+  .actions { flex-direction: column; } /* stacked, equal-width buttons */
   .actions .button { text-align: center; }
   .brand { flex-basis: 100%; }
   .site-header nav { order: 1; flex-basis: 100%; margin-left: 0; }
