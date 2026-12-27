@@ -6,29 +6,28 @@
 @font-face { font-family: "Special Elite"; font-display: swap; src: url("../fonts/special-elite-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Shrikhand"; font-display: swap; src: url("../fonts/shrikhand-latin-400-normal.woff2") format("woff2"); }
 
-/* Professional pages: black ink and a red ribbon on cream paper. */
+/* Colours are from the Gruvbox palette, with yellow as the accent.
+   Professional pages use Gruvbox light. */
 :root {
-  --background: #f1e9d8;
-  --surface: #faf5e9;
-  --text: #24201b;
-  --muted: #5a5146;
-  --accent: #99291c;
-  --on-accent: #faf5e9;
-  --border: #24201b;
+  --background: #fbf1c7;
+  --surface: #f9f5d7;
+  --text: #3c3836;
+  --muted: #504945;
+  --accent: #d79921;      /* yellow: underlines, shadows and highlights */
+  --border: #3c3836;
   --body-font: "Courier Prime", "Courier New", monospace;
   --heading-font: "Special Elite", "Courier New", monospace;
 }
 
-/* Radio: a retro 1970s palette, used on the radio page and the home radio panel. */
+/* Radio (the radio page and the home radio panel) uses Gruvbox dark. */
 .radio,
 .radio-panel {
-  --background: #2b1b14;
-  --surface: #f4e3bd;
-  --text: #f7ead0;
-  --muted: #d9c39b;
-  --accent: #f2a03d;
-  --on-accent: #2b1b14;
-  --border: #f4e3bd;
+  --background: #282828;
+  --surface: #3c3836;
+  --text: #ebdbb2;
+  --muted: #d5c4a1;
+  --accent: #fabd2f;
+  --border: #a89984;
   --heading-font: "Shrikhand", Georgia, serif;
 }
 
@@ -46,8 +45,11 @@ body {
 h1, h2, h3, h4 { line-height: 1.25; font-family: var(--heading-font); font-weight: 400; }
 h1 { font-size: clamp(2rem, 6vw, 3.1rem); margin: 0 0 1rem; }
 
-a { color: var(--accent); }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+a { color: var(--text); text-decoration: underline var(--accent) 3px; text-underline-offset: 3px; }
+.radio a, .radio-panel a { color: var(--accent); }
+a.button { text-decoration: none; color: #282828; }
+a.button-outline { color: var(--text); }
+a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 img { max-width: 100%; height: auto; }
 
 .skip-link { position: absolute; left: -999px; }
@@ -74,7 +76,7 @@ img { max-width: 100%; height: auto; }
 .site-header ul { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
 .site-header nav a { color: var(--text); text-decoration: none; text-transform: uppercase; font-size: 0.95rem; letter-spacing: 0.05em; padding: 0.25rem 0; }
 .site-header nav a:hover,
-.site-header nav a[aria-current="page"] { border-bottom: 2px solid var(--accent); }
+.site-header nav a[aria-current="page"] { border-bottom: 3px solid var(--accent); }
 
 section { margin: 3rem 0; }
 main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.3rem; }
@@ -86,28 +88,27 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
   display: inline-block;
   padding: 0.6rem 1.1rem;
   border: 2px solid var(--border);
-  background: var(--text);
-  color: var(--background);
-  box-shadow: 3px 3px 0 var(--accent);
+  background: var(--accent);
+  color: #282828;
+  box-shadow: 3px 3px 0 var(--border);
   text-decoration: none;
   text-transform: uppercase;
   font-weight: 700;
 }
-.button-outline { background: transparent; color: var(--text); }
+.button-outline { background: transparent; color: var(--text); box-shadow: 3px 3px 0 var(--accent); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem; }
-.card { background: var(--surface); border: 1px solid var(--border); box-shadow: 4px 4px 0 var(--border); padding: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--border); box-shadow: 4px 4px 0 var(--accent); padding: 1.25rem; }
 .card h2, .card h3 { margin-top: 0; }
 .card h3 ~ h3 { margin-top: 1rem; }
 
 /* ---- Radio ---- */
 
 /* Stripes across the top of the radio page and panel */
-.stripes { height: 1.5rem; background: linear-gradient(#f2a03d 0 33%, #d9622b 33% 66%, #a8341f 66%); }
+.stripes { height: 1.5rem; background: linear-gradient(#fabd2f 0 33%, #d79921 33% 66%, #b57614 66%); }
 
 .radio-panel { background: var(--background); color: var(--text); padding: 0 1.25rem 1.25rem; }
 .radio-panel .stripes { margin: 0 -1.25rem; }
-.radio-panel a { color: var(--accent); }
 .radio h1, .radio h2 { color: var(--accent); }
 
 /* Two tall show panels side by side; one per row on a phone. */
@@ -118,19 +119,18 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  color: #2b1b14;
-  border: 3px solid #d9622b;
+  color: var(--text);
+  border: 3px solid #d79921;
   border-radius: 14px;
   padding: 1.1rem;
 }
 .show h3 { font-size: 1.5rem; margin: 0.25rem 0 0; }
 .show h4 { margin: 0.5rem 0 0; font-weight: 700; font-family: var(--body-font); text-transform: uppercase; }
 .show p { margin: 0.4rem 0; }
-.show a { color: #99291c; }
-.show-number { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #99291c; }
+.show-number { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
 .show-date { font-style: italic; }
 .tracks { margin: 0.4rem 0; padding-left: 2.5rem; }
-.show-listen { margin-top: auto; padding-top: 0.75rem; border-top: 1px dashed #2b1b14; }
+.show-listen { margin-top: auto; padding-top: 0.75rem; border-top: 1px dashed var(--border); }
 .show audio { display: block; width: 100%; margin-bottom: 0.5rem; }
 
 .show-art { width: 100%; height: 9rem; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; }
@@ -140,10 +140,10 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
   justify-content: center;
   align-items: center;
   gap: 3rem;
-  background: linear-gradient(#d9622b 0 25%, #f2a03d 25% 75%, #a8341f 75%);
-  border: 3px solid #2b1b14;
+  background: linear-gradient(#b57614 0 25%, #fabd2f 25% 75%, #d79921 75%);
+  border: 3px solid #1d2021;
 }
-.reel { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #f4e3bd; border: 0.8rem dotted #2b1b14; outline: 4px solid #2b1b14; }
+.reel { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #ebdbb2; border: 0.8rem dotted #282828; outline: 4px solid #282828; }
 
 /* Dashed boxes mark text you still need to write. */
 .placeholder { border: 1px dashed var(--muted); padding: 0 0.3rem; color: var(--muted); }

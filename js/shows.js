@@ -9,25 +9,44 @@
 //     description: "One or two sentences about it.",
 //     artwork: "images/my-show.jpg",   // or "" for the cassette drawing
 //     tracks: ["Artist - Song", "Artist - Song"],   // or [] for none
-//     audioUrl: ""                     // public MP3 address from Cloudflare R2
+//     audioUrl: audioFolder + "my-show.mp3"
 //   },
 //
+// Where the MP3 files live. Change this one line to your Cloudflare R2 address.
+const audioFolder = "audio/";
+
 const shows = [
   {
-    title: "Show title",
-    date: "",
-    description: "What was this show about? Replace this with a sentence or two.",
+    title: "Harry",
+    date: "2026-03-04",
+    description: "Description to come.",
     artwork: "",
-    tracks: ["Artist - Song", "Artist - Song", "Artist - Song"],
-    audioUrl: ""
+    tracks: [],
+    audioUrl: audioFolder + "4_3_26_harry_trimmed.mp3"
   },
   {
-    title: "Show title",
-    date: "",
-    description: "What was this show about? Replace this with a sentence or two.",
+    title: "Stranger",
+    date: "2026-02-25",
+    description: "Description to come.",
     artwork: "",
-    tracks: ["Artist - Song", "Artist - Song", "Artist - Song"],
-    audioUrl: ""
+    tracks: [],
+    audioUrl: audioFolder + "25_2_26_stranger_trimmed.mp3"
+  },
+  {
+    title: "Chappel",
+    date: "2026-02-18",
+    description: "Description to come.",
+    artwork: "",
+    tracks: [],
+    audioUrl: audioFolder + "18_2_25_chappel_trimmed.mp3"
+  },
+  {
+    title: "Geese",
+    date: "2026-02-11",
+    description: "Description to come.",
+    artwork: "",
+    tracks: [],
+    audioUrl: audioFolder + "11_2_26_geese_trimmed.mp3"
   }
 ];
 
