@@ -12,8 +12,8 @@
 //     audioUrl: audioFolder + "my-show.mp3"
 //   },
 //
-// Where the MP3 files live. Change this one line to your Cloudflare R2 address.
-const audioFolder = "audio/";
+// Where the MP3 files live: the public address of your Cloudflare R2 bucket.
+const audioFolder = "https://pub-476521ef06c24b768f1c4be89c35d287.r2.dev/";
 
 const shows = [
   {
@@ -67,6 +67,63 @@ function formatDate(date) {
   });
 }
 
+// A play button, progress bar and time, coloured to match the show.
+function formatTime(seconds) {
+  const whole = Math.floor(seconds || 0);
+  return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+}
+
+function makePlayer(show) {
+  const player = document.createElement("div");
+  player.className = "player";
+
+  const audio = addElement(player, "audio");
+  audio.preload = "metadata"; // only fetch the length until someone presses play
+  audio.src = show.audioUrl;
+
+  const button = addElement(player, "button", "play");
+  button.type = "button";
+  const setPlaying = playing => {
+    button.classList.toggle("playing", playing);
+    button.setAttribute("aria-label", (playing ? "Pause " : "Play ") + show.title);
+  };
+  setPlaying(false);
+
+  const bar = addElement(player, "input", "seek");
+  bar.type = "range";
+  bar.min = 0;
+  bar.max = 100;
+  bar.step = "any";
+  bar.value = 0;
+  bar.setAttribute("aria-label", "Position in " + show.title);
+
+  const time = addElement(player, "span", "time", "0:00");
+
+  const update = () => {
+    const length = audio.duration || 0;
+    const done = length ? (audio.currentTime / length) * 100 : 0;
+    bar.value = done;
+    bar.style.setProperty("--done", done + "%");
+    time.textContent = formatTime(audio.currentTime) + (length ? " / " + formatTime(length) : "");
+  };
+
+  button.addEventListener("click", () => {
+    if (!audio.paused) return audio.pause();
+    // Only one show plays at a time.
+    document.querySelectorAll(".player audio").forEach(other => other.pause());
+    audio.play().catch(() => { time.textContent = "Audio unavailable"; });
+  });
+  bar.addEventListener("input", () => {
+    if (audio.duration) audio.currentTime = (bar.value / 100) * audio.duration;
+  });
+  audio.addEventListener("play", () => setPlaying(true));
+  audio.addEventListener("pause", () => setPlaying(false));
+  audio.addEventListener("loadedmetadata", update);
+  audio.addEventListener("timeupdate", update);
+  audio.addEventListener("error", () => { time.textContent = "Audio unavailable"; });
+  return player;
+}
+
 // Builds the panel for one show.
 function makeShow(show, number) {
   const panel = document.createElement("article");
@@ -95,10 +152,7 @@ function makeShow(show, number) {
 
   const listen = addElement(panel, "div", "show-listen");
   if (show.audioUrl) {
-    const player = addElement(listen, "audio");
-    player.controls = true;
-    player.preload = "none"; // don't download until someone presses play
-    player.src = show.audioUrl;
+    listen.appendChild(makePlayer(show));
     const link = addElement(listen, "a", "", "Download show");
     link.href = show.audioUrl;
     link.setAttribute("download", "");
