@@ -1,7 +1,14 @@
-# website
+# Portfolio website
 
-My portfolio: engineering projects, CV and my University Radio Falmer show.
-Plain HTML, CSS and JavaScript. There is nothing to install or build.
+A personal portfolio for a mechanical engineering with robotics student at the
+University of Sussex, including ZoeOnZoe, a radio show on University Radio
+Falmer.
+
+Built with plain HTML, CSS and JavaScript, with no frameworks and no build step.
+It is published with Cloudflare Workers: changes to `main` go live automatically.
+
+The site is a work in progress. Text in a dashed box still needs writing, and
+the show audio is currently offline.
 
 ## See it on your computer
 Download the repository and double-click `index.html`.
@@ -12,10 +19,13 @@ Download the repository and double-click `index.html`.
 | Page text | `index.html`, `radio.html`, `cv.html`, `projects.html`, `about.html` |
 | Colours and layout | `css/style.css` |
 | Radio shows (there is a template at the top) | `js/shows.js` |
-| Fonts | `fonts/` |
-| Photos | `images/` |
+| Photos and drawings | `images/` |
 | CV PDF | `documents/cv.pdf` |
+| Cloudflare settings | `wrangler.jsonc`, `.assetsignore` |
 
-Text in a dashed box on the site still needs writing. Search for `class="placeholder"`.
+Search for `class="placeholder"` to find text still to be written. Audio files
+never go in this repository.
 
-Audio files go in Cloudflare R2, never in this repository.
+## Credits
+- Colours from the [Gruvbox](https://github.com/morhetz/gruvbox) palette.
+- Fonts: Courier Prime, Special Elite and Shrikhand. Their licences are in `fonts/`.
