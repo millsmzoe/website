@@ -7,8 +7,8 @@ Falmer.
 Built with plain HTML, CSS and JavaScript, with no frameworks and no build step.
 It is published with Cloudflare Workers: changes to `main` go live automatically.
 
-The site is a work in progress: some text is still to be written, and the show
-audio is currently offline.
+The site is a work in progress: some text is still to be written. The radio page
+lists each show's tracks and has no audio.
 
 ## See it on your computer
 Download the repository and double-click `index.html`.
