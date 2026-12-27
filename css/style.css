@@ -133,17 +133,17 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
   border: 2px solid var(--border);
   background: var(--accent);
   color: var(--background);
-  box-shadow: 3px 3px 0 var(--border);
+  box-shadow: 7px 7px 0 -2px var(--background), 7px 7px 0 0 var(--accent);
   text-decoration: none;
   text-transform: uppercase;
   font-weight: 700;
 }
-.button-outline { background: transparent; color: var(--text); box-shadow: 3px 3px 0 var(--accent); }
+.button-outline { background: transparent; color: var(--text); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem; }
-.card { background: var(--surface); border: 1px solid var(--border); box-shadow: 4px 4px 0 var(--accent); padding: 1.25rem; }
-.card:nth-child(odd) { box-shadow: 4px 4px 0 var(--orange); }
-.card:nth-child(even) { box-shadow: 4px 4px 0 var(--purple); }
+.card { background: var(--surface); border: 1px solid var(--border); box-shadow: 7px 7px 0 -2px var(--background), 7px 7px 0 0 var(--shadow, var(--accent)); padding: 1.25rem; }
+.card:nth-child(odd) { --shadow: var(--orange); }
+.card:nth-child(even) { --shadow: var(--purple); }
 .card h2, .card h3 { margin-top: 0; }
 .card h3 ~ h3 { margin-top: 1rem; }
 
