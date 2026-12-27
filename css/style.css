@@ -6,8 +6,19 @@
 @font-face { font-family: "Special Elite"; font-display: swap; src: url("../fonts/special-elite-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Shrikhand"; font-display: swap; src: url("../fonts/shrikhand-latin-400-normal.woff2") format("woff2"); }
 
-/* Colours are from the Gruvbox dark palette, with yellow as the accent. */
+@font-face { font-family: "IM Fell English"; font-weight: 400; font-display: swap; src: url("../fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IM Fell English"; font-style: italic; font-display: swap; src: url("../fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); }
+
+/* Colours are from the Gruvbox palette, with yellow as the accent. Dark is the default. */
 :root {
+  color-scheme: dark;
+  --red: #fb4934;
+  --orange: #fe8019;
+  --aqua: #8ec07c;
+  --purple: #d3869b;
+  --blue: #83a598;
+  --link: #fabd2f;        /* links on the radio page */
+  --header-font: "IM Fell English", "Palatino Linotype", Palatino, Georgia, serif;
   --background: #282828;
   --surface: #3c3836;
   --text: #ebdbb2;
@@ -26,6 +37,28 @@
   --heading-font: "Shrikhand", Georgia, serif;
 }
 
+/* Light mode: the same colour names, with Gruvbox light values. */
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #fbf1c7;
+  --surface: #f2e5bc;
+  --text: #3c3836;
+  --muted: #665c54;
+  --accent: #d79921;
+  --border: #bdae93;
+  --red: #9d0006;
+  --orange: #af3a03;
+  --aqua: #38694a;
+  --purple: #8f3f71;
+  --blue: #076678;
+  --link: #8a5809;
+}
+[data-theme="light"] .radio,
+[data-theme="light"] .radio-panel {
+  --background: #f9f5d7;
+  --surface: #fbf1c7;
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -41,37 +74,53 @@ h1, h2, h3, h4 { line-height: 1.25; font-family: var(--heading-font); font-weigh
 h1 { font-size: clamp(2rem, 6vw, 3.1rem); margin: 0 0 1rem; }
 
 a { color: var(--text); text-decoration: underline var(--accent) 3px; text-underline-offset: 3px; }
-.radio a, .radio-panel a { color: var(--accent); }
+.radio a, .radio-panel a { color: var(--link); }
 a.button { text-decoration: none; color: #282828; }
 a.button-outline { color: var(--text); }
 a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 img { max-width: 100%; height: auto; }
 
 .skip-link { position: absolute; left: -999px; }
-.skip-link:focus { left: 1rem; top: 1rem; background: var(--background); padding: 0.5rem; }
+.skip-link:focus { z-index: 3; left: 1rem; top: 1rem; background: var(--background); padding: 0.5rem; }
 
-.site-header, main, .site-footer {
+main, .site-footer {
   max-width: 62rem;
   margin: 0 auto;
   padding-left: 1.25rem;
   padding-right: 1.25rem;
 }
 
+/* The header: a full-width bar with a big name, a small note, links and the light/dark switch. */
 .site-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 4px double var(--border);
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem clamp(1.25rem, 3vw, 2rem);
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+  font: italic 1.15rem/1.3 var(--header-font);
 }
-.brand { font-family: var(--heading-font); font-size: 1.5rem; color: var(--text); text-decoration: none; }
-.site-header ul { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
-.site-header nav a { color: var(--text); text-decoration: none; text-transform: uppercase; font-size: 0.95rem; letter-spacing: 0.05em; padding: 0.25rem 0; }
-.site-header nav a:hover,
-.site-header nav a[aria-current="page"] { border-bottom: 3px solid var(--accent); }
+/* On a phone the switch sits top right and the links get their own row. */
+@media (max-width: 47.99rem) {
+  .site-header nav { order: 1; flex-basis: 100%; margin-left: 0; }
+  .theme { margin-left: auto; }
+}
+/* The bar stays at the top while you scroll, except on small screens. */
+@media (min-width: 48rem) { .site-header { position: sticky; top: 0; z-index: 2; } }
+.brand { font: normal 2.6rem/1 var(--header-font); color: var(--text); text-decoration: none; }
+.radio .brand { color: var(--text); }
+.meta { color: var(--muted); }
+.site-header nav { margin-left: auto; }
+.site-header ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.site-header nav a, .theme { color: var(--muted); text-decoration: none; }
+.site-header nav a:hover, .theme:hover { color: var(--text); }
+.site-header nav a[aria-current="page"] { color: var(--text); border-bottom: 2px solid var(--accent); }
+.theme { display: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.js .theme { display: inline; }
+.theme::before { content: "[ ] "; font: normal 0.85rem var(--body-font); }
+.theme[aria-pressed="true"]::before { content: "[x] "; }
+.theme:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
 section { margin: 3rem 0; }
 main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.3rem; }
@@ -104,7 +153,7 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
 
 .radio-panel { background: var(--background); color: var(--text); padding: 0 1.25rem 1.25rem; }
 .radio-panel .stripes { margin: 0 -1.25rem; }
-.radio h1, .radio h2 { color: var(--accent); }
+.radio h1, .radio h2 { color: var(--link); }
 
 /* Two tall show panels side by side; one per row on a phone. */
 .shows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
@@ -122,7 +171,7 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
 .show h3 { font-size: 1.5rem; margin: 0.25rem 0 0; }
 .show h4 { margin: 0.5rem 0 0; font-weight: 700; font-family: var(--body-font); text-transform: uppercase; }
 .show p { margin: 0.4rem 0; }
-.show-number { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--show-colour, var(--accent)); }
+.show-number { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--show-colour, var(--link)); }
 .show-date { font-style: italic; }
 .tracks { margin: 0.4rem 0; padding-left: 2.5rem; }
 .show-listen { margin-top: auto; padding-top: 0.75rem; border-top: 1px dashed var(--border); }
@@ -132,15 +181,15 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
 .play { flex: none; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--colour); cursor: pointer; position: relative; }
 .play::before { /* triangle */
   content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
-  border-style: solid; border-width: 0.5rem 0 0.5rem 0.8rem; border-color: transparent transparent transparent #1d2021;
+  border-style: solid; border-width: 0.5rem 0 0.5rem 0.8rem; border-color: transparent transparent transparent var(--background);
 }
 .play.playing::before { /* two bars */
-  left: 50%; width: 0.75rem; height: 0.95rem; border-width: 0 0.25rem; border-color: #1d2021;
+  left: 50%; width: 0.75rem; height: 0.95rem; border-width: 0 0.25rem; border-color: var(--background);
 }
 .seek { flex: 1 1 6rem; min-width: 0; height: 1.5rem; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
-.seek::-webkit-slider-runnable-track { height: 0.4rem; border-radius: 0.2rem; background: linear-gradient(90deg, var(--colour) var(--done, 0%), #665c54 var(--done, 0%)); }
+.seek::-webkit-slider-runnable-track { height: 0.4rem; border-radius: 0.2rem; background: linear-gradient(90deg, var(--colour) var(--done, 0%), var(--border) var(--done, 0%)); }
 .seek::-webkit-slider-thumb { -webkit-appearance: none; width: 1rem; height: 1rem; margin-top: -0.3rem; border-radius: 50%; background: var(--colour); }
-.seek::-moz-range-track { height: 0.4rem; border-radius: 0.2rem; background: #665c54; }
+.seek::-moz-range-track { height: 0.4rem; border-radius: 0.2rem; background: var(--border); }
 .seek::-moz-range-progress { height: 0.4rem; border-radius: 0.2rem; background: var(--colour); }
 .seek::-moz-range-thumb { width: 1rem; height: 1rem; border: 0; border-radius: 50%; background: var(--colour); }
 .play:focus-visible, .seek:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
@@ -181,38 +230,47 @@ body.radio { background-image: url("../images/stars.svg"); }
 .radio h1::after { margin-left: 0.3em; transform: rotate(18deg) scale(0.75); }
 
 /* ---- Radio page colours (bright Gruvbox) ---- */
-body.radio .show:nth-child(4n+1) { --show-colour: #fe8019; }  /* orange */
-body.radio .show:nth-child(4n+2) { --show-colour: #8ec07c; }  /* aqua */
-body.radio .show:nth-child(4n+3) { --show-colour: #d3869b; }  /* purple */
-body.radio .show:nth-child(4n+4) { --show-colour: #83a598; }  /* blue */
+body.radio .show:nth-child(4n+1) { --show-colour: var(--orange); }  /* orange */
+body.radio .show:nth-child(4n+2) { --show-colour: var(--aqua); }  /* aqua */
+body.radio .show:nth-child(4n+3) { --show-colour: var(--purple); }  /* purple */
+body.radio .show:nth-child(4n+4) { --show-colour: var(--blue); }  /* blue */
 body.radio .show h3 { color: var(--show-colour); }
 body.radio .show a { color: var(--show-colour); text-decoration-color: var(--show-colour); }
-body.radio h2 { color: #8ec07c; }
-body.radio .lead { border-left: 5px solid #fb4934; padding-left: 0.9rem; }
+body.radio h2 { color: var(--aqua); }
+body.radio .lead { border-left: 5px solid var(--red); padding-left: 0.9rem; }
 
 /* The tuning dial */
 .dial {
+  --tick: #ebdbb2;
   position: relative;
   height: 4.5rem;
   overflow: hidden;
   background:
-    repeating-linear-gradient(90deg, #ebdbb2 0 2px, transparent 2px 3rem) 0 2.1rem / 100% 1.1rem no-repeat,
-    repeating-linear-gradient(90deg, #a89984 0 1px, transparent 1px 0.6rem) 0 2.55rem / 100% 0.65rem no-repeat,
-    linear-gradient(90deg, #fb4934 0 16.6%, #fe8019 0 33.3%, #fabd2f 0 50%, #b8bb26 0 66.6%, #8ec07c 0 83.3%, #83a598 0) bottom / 100% 0.6rem no-repeat,
+    repeating-linear-gradient(90deg, var(--tick) 0 2px, transparent 2px 3rem) 0 2.1rem / 100% 1.1rem no-repeat,
+    repeating-linear-gradient(90deg, var(--muted) 0 1px, transparent 1px 0.6rem) 0 2.55rem / 100% 0.65rem no-repeat,
+    linear-gradient(90deg, var(--red) 0 16.6%, var(--orange) 0 33.3%, #fabd2f 0 50%, #b8bb26 0 66.6%, var(--aqua) 0 83.3%, var(--blue) 0) bottom / 100% 0.6rem no-repeat,
     #3c3836;
   border-bottom: 3px solid #1d2021;
 }
 .dial-numbers { display: flex; justify-content: space-around; padding-top: 0.25rem; font-weight: 700; font-size: 0.9rem; color: #ebdbb2; }
-.dial-needle { position: absolute; top: 0; bottom: 0; left: 63%; width: 4px; background: #fb4934; box-shadow: 0 0 10px #fb4934; }
+.dial-needle { position: absolute; top: 0; bottom: 0; left: 63%; width: 4px; background: var(--red); box-shadow: 0 0 10px var(--red); }
 .dial-sign {
   position: absolute;
   top: 1.6rem;
   left: calc(63% + 0.7rem);
   padding: 0 0.5rem;
-  background: #fb4934;
+  background: var(--red);
   color: #1d2021;
   border-radius: 4px;
   font-weight: 700;
   font-size: 0.8rem;
   text-transform: uppercase;
 }
+
+/* Light mode for the drawings and the tuning dial */
+[data-theme="light"] body.radio { background-image: url("../images/stars-light.svg"); }
+[data-theme="light"] .radio h1::before,
+[data-theme="light"] .radio h1::after { background-image: url("../images/star-title-light.svg"); }
+[data-theme="light"] .dial { --tick: #3c3836; background-color: #ebdbb2; border-bottom-color: var(--border); }
+[data-theme="light"] .dial-numbers { color: var(--text); }
+[data-theme="light"] .dial-sign { color: #fbf1c7; }
