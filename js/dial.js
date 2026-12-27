@@ -39,11 +39,23 @@ function tune() {
 
 tuner.addEventListener("input", tune);
 
-// Letting go (or pressing an arrow key) brings the tuned show into view.
-tuner.addEventListener("change", () => {
+// Letting go of the dial (or pressing an arrow key) brings the tuned show into view.
+function settle() {
   const panel = tune();
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (panel) panel.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+}
+tuner.addEventListener("change", settle);
+
+// Arrow keys jump straight to the next show in that direction.
+tuner.addEventListener("keydown", event => {
+  const direction = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
+  if (!direction || event.altKey || event.ctrlKey || event.metaKey) return;
+  event.preventDefault();
+  const ahead = stations.filter(station => (station - tuner.valueAsNumber) * direction > 0.1);
+  if (!ahead.length) return;
+  tuner.value = direction > 0 ? Math.min(...ahead) : Math.max(...ahead);
+  settle();
 });
 
 // Scrolling over the dial turns it. Ctrl + scroll still zooms the page.

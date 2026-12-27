@@ -7,8 +7,8 @@ Falmer.
 Built with plain HTML, CSS and JavaScript, with no frameworks and no build step.
 It is published with Cloudflare Workers: changes to `main` go live automatically.
 
-The site is a work in progress. Text in a dashed box still needs writing, and
-the show audio is currently offline.
+The site is a work in progress: some text is still to be written, and the show
+audio is currently offline.
 
 ## See it on your computer
 Download the repository and double-click `index.html`.
@@ -16,7 +16,7 @@ Download the repository and double-click `index.html`.
 ## Where things are
 | To change | Edit |
 | --- | --- |
-| Page text | `index.html`, `radio.html`, `cv.html`, `projects.html`, `about.html` |
+| Page text | `index.html`, `radio.html`, `cv.html`, `projects.html`, `about.html`, `404.html` |
 | Colours and layout (light and dark) | `css/style.css` |
 | Radio shows (there is a template at the top) | `js/shows.js` |
 | Photos and drawings | `images/` |

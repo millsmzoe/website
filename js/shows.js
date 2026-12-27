@@ -24,7 +24,7 @@ const shows = [
   {
     title: "Harry",
     date: "2026-03-04",
-    description: "Description to come.",
+    description: "",
     artwork: "",
     tracks: [],
     audioUrl: audioFolder + "4_3_26_harry_trimmed.mp3"
@@ -32,7 +32,7 @@ const shows = [
   {
     title: "Stranger",
     date: "2026-02-25",
-    description: "Description to come.",
+    description: "",
     artwork: "",
     tracks: [],
     audioUrl: audioFolder + "25_2_26_stranger_trimmed.mp3"
@@ -40,7 +40,7 @@ const shows = [
   {
     title: "Chappel",
     date: "2026-02-18",
-    description: "Description to come.",
+    description: "",
     artwork: "",
     tracks: [],
     audioUrl: audioFolder + "18_2_25_chappel_trimmed.mp3"
@@ -48,7 +48,7 @@ const shows = [
   {
     title: "Geese",
     date: "2026-02-11",
-    description: "Description to come.",
+    description: "",
     artwork: "",
     tracks: [],
     audioUrl: audioFolder + "11_2_26_geese_trimmed.mp3"
@@ -175,7 +175,7 @@ function makeShow(show, number) {
   addElement(panel, "p", "show-number", "Show " + String(number).padStart(2, "0"));
   addElement(panel, "h3", "", show.title);
   addElement(panel, "p", "show-date", formatDate(show.date));
-  addElement(panel, "p", "", show.description);
+  if (show.description) addElement(panel, "p", "", show.description);
 
   if (show.tracks && show.tracks.length > 0) {
     addElement(panel, "h4", "", "Tracklist");
@@ -200,11 +200,11 @@ function makeShow(show, number) {
 }
 
 // Newest show is first in the list, so it gets the highest number.
-const panels = () => shows.map((show, i) => makeShow(show, shows.length - i));
+const panels = shows.map((show, i) => makeShow(show, shows.length - i));
 
 // The radio page shows every show.
 const showList = document.getElementById("show-list");
 if (showList) {
-  showList.replaceChildren(...panels());
+  showList.replaceChildren(...panels);
   if (shows.length === 0) addElement(showList, "p", "", "No shows yet.");
 }

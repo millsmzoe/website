@@ -165,9 +165,6 @@ a.button:hover, a.button:focus-visible { background: var(--accent); color: var(-
 
 /* ---- Radio ---- */
 
-/* Stripes across the top of the radio page and panel */
-.stripes { height: 1.5rem; background: linear-gradient(#fabd2f 0 33%, #d79921 33% 66%, #b57614 66%); }
-
 .radio-panel { background: var(--background); color: var(--text); padding: 0.25rem 1.25rem; }
 .radio-panel h2 { color: var(--orange); }
 .radio h1, .radio h2 { color: var(--link); }
@@ -249,6 +246,7 @@ body.radio .lead { font-size: 0.95rem; border-left: 5px solid var(--red); paddin
 /* The tuning dial */
 .dial {
   --tick: #ebdbb2;
+  margin: 0;
   position: relative;
   height: 4.5rem;
   overflow: hidden;
@@ -290,3 +288,21 @@ body.radio .lead { font-size: 0.95rem; border-left: 5px solid var(--red); paddin
 [data-theme="light"] .dial { --tick: #3c3836; background-color: #ebdbb2; border-bottom-color: var(--border); }
 [data-theme="light"] .dial-numbers { color: var(--text); }
 [data-theme="light"] .dial-sign { color: #fbf1c7; }
+
+/* The dial needs JavaScript, so leave it out without it. */
+html:not(.js) .dial { display: none; }
+
+/* Keep the background stars from running through the text at the top of the radio page. */
+.radio .hero > * { width: fit-content; background-color: var(--background); }
+
+/* Printing: black on white, without the menu and buttons. */
+@media print {
+  :root, [data-theme="light"], .radio, .radio-panel { --background: #fff; --surface: #fff; --text: #000; --muted: #333; --border: #999; --link: #000; --aqua: #000; --orange: #000; }
+  body { font-size: 10pt; line-height: 1.4; }
+  h1 { font-size: 20pt; }
+  .site-header { position: static; }
+  .site-header nav, .site-header .theme, .meta, .skip-link, .button, .site-footer, .dial { display: none; }
+  .card::after { display: none; }
+  section { margin: 1.25rem 0; }
+  h2, h3 { break-after: avoid; }
+}
