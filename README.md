@@ -28,4 +28,4 @@ never go in this repository.
 
 ## Credits
 - Colours from the [Gruvbox](https://github.com/morhetz/gruvbox) palette.
-- Fonts: Courier Prime, Special Elite, Shrikhand and IM Fell English. Their licences are in `fonts/`.
+- Fonts: Courier Prime, Special Elite and Shrikhand. Their licences are in `fonts/`.
