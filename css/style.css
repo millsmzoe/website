@@ -9,7 +9,7 @@
 @font-face { font-family: "IM Fell English"; font-weight: 400; font-display: swap; src: url("../fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "IM Fell English"; font-style: italic; font-display: swap; src: url("../fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); }
 
-/* Colours are from the Gruvbox palette, with yellow as the accent. Dark is the default. */
+/* Colours are from the Gruvbox palette, with aqua as the accent. Dark is the default. */
 :root {
   color-scheme: dark;
   --red: #fb4934;
@@ -23,7 +23,7 @@
   --surface: #3c3836;
   --text: #ebdbb2;
   --muted: #bdae93;
-  --accent: #fabd2f;      /* yellow */
+  --accent: var(--aqua);
   --border: #665c54;
   --body-font: "Courier Prime", "Courier New", monospace;
   --heading-font: "Special Elite", "Courier New", monospace;
@@ -44,7 +44,6 @@
   --surface: #f2e5bc;
   --text: #3c3836;
   --muted: #665c54;
-  --accent: #d79921;
   --border: #bdae93;
   --red: #9d0006;
   --orange: #af3a03;
@@ -74,9 +73,8 @@ h1, h2, h3, h4 { line-height: 1.25; font-family: var(--heading-font); font-weigh
 h1 { font-size: clamp(2rem, 6vw, 3.1rem); margin: 0 0 1rem; }
 
 a { color: var(--text); text-decoration: underline var(--accent) 3px; text-underline-offset: 3px; }
-.radio a, .radio-panel a { color: var(--link); }
-a.button { text-decoration: none; color: #282828; }
-a.button-outline { color: var(--text); }
+.radio a { color: var(--link); }
+a.button { text-decoration: none; color: var(--text); }
 a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 img { max-width: 100%; height: auto; }
 
@@ -132,27 +130,46 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
   display: inline-block;
   padding: 0.6rem 1.1rem;
   border: 2px solid var(--border);
-  background: var(--accent);
-  color: #282828;
-  box-shadow: 3px 3px 0 var(--border);
+  background: var(--background);
+  color: var(--text);
   text-decoration: none;
   text-transform: uppercase;
   font-weight: 700;
 }
-.button-outline { background: transparent; color: var(--text); box-shadow: 3px 3px 0 var(--accent); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem; }
-.card { background: var(--surface); border: 1px solid var(--border); box-shadow: 4px 4px 0 var(--accent); padding: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--border); padding: 1.25rem; }
+.card:nth-child(odd) { --shadow: var(--orange); }
+.card:nth-child(even) { --shadow: var(--purple); }
 .card h2, .card h3 { margin-top: 0; }
 .card h3 ~ h3 { margin-top: 1rem; }
+
+/* Dithered drop shadow: a pixel checkerboard sitting behind cards and buttons. */
+.card, .button { position: relative; }
+.card::after, .button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 6px -9px -9px 6px;
+  background: repeating-conic-gradient(var(--shadow, var(--accent)) 0 25%, transparent 0 50%) 0 0 / 4px 4px;
+}
+
+/* Hovering lifts the box and stretches its shadow. Buttons also fill with colour. */
+/* top/left rather than transform, which would draw the shadow over the box. */
+.card:hover, .button:hover { top: -3px; left: -3px; }
+.card:hover::after, .button:hover::after { inset: 9px -12px -12px 9px; }
+a.button:hover, a.button:focus-visible { background: var(--accent); color: var(--background); }
+@media (prefers-reduced-motion: no-preference) {
+  .card, .button, .card::after, .button::after { transition: 0.15s; }
+}
 
 /* ---- Radio ---- */
 
 /* Stripes across the top of the radio page and panel */
 .stripes { height: 1.5rem; background: linear-gradient(#fabd2f 0 33%, #d79921 33% 66%, #b57614 66%); }
 
-.radio-panel { background: var(--background); color: var(--text); padding: 0 1.25rem 1.25rem; }
-.radio-panel .stripes { margin: 0 -1.25rem; }
+.radio-panel { background: var(--background); color: var(--text); padding: 0.25rem 1.25rem; }
+.radio-panel h2 { color: var(--orange); }
 .radio h1, .radio h2 { color: var(--link); }
 
 /* Two tall show panels side by side; one per row on a phone. */
