@@ -180,9 +180,3 @@ if (showList) {
   showList.replaceChildren(...panels());
   if (shows.length === 0) addElement(showList, "p", "", "No shows yet.");
 }
-
-// The home page shows the two newest.
-const latest = document.getElementById("latest-shows");
-if (latest && shows.length > 0) {
-  latest.replaceChildren(...panels().slice(0, 2));
-}
