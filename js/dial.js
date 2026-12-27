@@ -37,7 +37,49 @@ function tune() {
   return showPanels[found];
 }
 
+// Screen readers change the slider directly.
 tuner.addEventListener("input", tune);
+
+// Dragging and tapping, the same for mouse, finger and pen. Phones can't grab the slider's
+// own invisible handle, so we follow the pointer ourselves.
+let start; // where the current press began
+let turning = false;
+
+function follow(event) {
+  const box = tuner.getBoundingClientRect();
+  const share = (event.clientX - box.left) / box.width;
+  tuner.value = Number(tuner.min) + share * (tuner.max - tuner.min);
+  tune();
+}
+
+dial.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button) return;
+  dial.setPointerCapture(event.pointerId);
+  start = event;
+  // A finger might be about to scroll the page, so wait to see which way it goes.
+  turning = event.pointerType === "mouse";
+  if (!turning) return;
+  event.preventDefault();
+  tuner.focus({ preventScroll: true });
+  follow(event);
+});
+dial.addEventListener("pointermove", event => {
+  if (!start || event.pointerId !== start.pointerId) return;
+  const across = Math.abs(event.clientX - start.clientX);
+  turning ||= across > 8 && across > Math.abs(event.clientY - start.clientY);
+  if (turning) follow(event);
+});
+dial.addEventListener("pointerup", event => {
+  if (!start || event.pointerId !== start.pointerId) return;
+  const moved = Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY);
+  if (turning || moved <= 8) { // a drag or a tap
+    follow(event);
+    settle();
+  }
+  start = null;
+});
+// The browser took the touch over to scroll the page.
+dial.addEventListener("pointercancel", () => { start = null; });
 
 // Letting go of the dial (or pressing an arrow key) brings the tuned show into view.
 function settle() {
@@ -58,7 +100,7 @@ tuner.addEventListener("keydown", event => {
   settle();
 });
 
-// Scrolling over the dial turns it. Ctrl + scroll still zooms the page.
+// Scrolling a mouse wheel or trackpad over the dial turns it. Ctrl + scroll still zooms the page.
 dial.addEventListener("wheel", event => {
   if (event.ctrlKey) return;
   event.preventDefault();

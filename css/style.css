@@ -94,6 +94,10 @@ main, .site-footer {
 @media (max-width: 47.99rem) {
   .site-header { font-size: 1rem; }
   .site-header nav ul { column-gap: 0.75rem; }
+  .site-header nav a { display: inline-block; padding: 0.5rem 0; } /* easier to tap */
+  .theme { padding: 0.5rem; }
+  .actions { flex-direction: column; } /* stacked, equal-width buttons */
+  .actions .button { text-align: center; }
   .brand { flex-basis: 100%; }
   .site-header nav { order: 1; flex-basis: 100%; margin-left: 0; }
   .theme { margin-left: auto; }
@@ -274,10 +278,10 @@ body.radio .lead { font-size: 0.95rem; border-left: 5px solid var(--red); paddin
 }
 /* A dot on the dial for each show. */
 .station { position: absolute; top: 1.5rem; width: 0.7rem; height: 0.7rem; margin-left: -0.35rem; border-radius: 50%; background: var(--accent); }
-/* An invisible slider over the whole dial does the dragging, tapping and keyboard control. */
-.dial input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
-.dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 4.5rem; }
-.dial input::-moz-range-thumb { width: 4px; height: 4.5rem; border: 0; }
+/* An invisible slider over the whole dial does the keyboard and screen reader control.
+   js/dial.js does the dragging and tapping. */
+.dial { cursor: ew-resize; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.dial input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .dial:focus-within { outline: 3px solid var(--text); outline-offset: -3px; }
 .show.tuned { box-shadow: 0 0 0 4px var(--show-colour); }
 
