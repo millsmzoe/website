@@ -11,7 +11,8 @@ Download the repository and double-click `index.html`.
 | --- | --- |
 | Page text | `index.html`, `radio.html`, `cv.html`, `projects.html`, `about.html` |
 | Colours and layout | `css/style.css` |
-| Radio episodes | `js/episodes.js` |
+| Radio shows (there is a template at the top) | `js/shows.js` |
+| Fonts | `fonts/` |
 | Photos | `images/` |
 | CV PDF | `documents/cv.pdf` |
 

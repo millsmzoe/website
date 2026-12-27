@@ -1,0 +1,9 @@
+# Files that should not be published on the website
+.git
+.gitignore
+.assetsignore
+.wrangler
+wrangler.jsonc
+README.md
+images/README.md
+documents/README.md
