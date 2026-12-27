@@ -101,6 +101,7 @@ main, .site-footer {
 }
 /* On a phone the switch sits top right and the links get their own row. */
 @media (max-width: 47.99rem) {
+  .brand { flex-basis: 100%; }
   .site-header nav { order: 1; flex-basis: 100%; margin-left: 0; }
   .theme { margin-left: auto; }
 }
