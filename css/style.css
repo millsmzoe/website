@@ -1,25 +1,35 @@
 /* Shared styles for every page.
-   Change the colours here and they change across the whole site. */
+   Change the colours here and they change across the whole site.
+   Fonts are stored in the fonts/ folder. */
+@font-face { font-family: "Courier Prime"; font-weight: 400; font-display: swap; src: url("../fonts/courier-prime-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 700; font-display: swap; src: url("../fonts/courier-prime-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Special Elite"; font-display: swap; src: url("../fonts/special-elite-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Shrikhand"; font-display: swap; src: url("../fonts/shrikhand-latin-400-normal.woff2") format("woff2"); }
+
+/* Professional pages: black ink and a red ribbon on cream paper. */
 :root {
-  --background: #faf8f5;
-  --surface: #ffffff;
-  --text: #1f1f1f;
-  --muted: #5c5752;
-  --accent: #9c4a1a;
-  --on-accent: #ffffff;
-  --border: #e4ded6;
+  --background: #f1e9d8;
+  --surface: #faf5e9;
+  --text: #24201b;
+  --muted: #5a5146;
+  --accent: #99291c;
+  --on-accent: #faf5e9;
+  --border: #24201b;
+  --body-font: "Courier Prime", "Courier New", monospace;
+  --heading-font: "Special Elite", "Courier New", monospace;
 }
 
-/* The radio page (and the radio panel on the home page) use a darker palette. */
+/* Radio: a retro 1970s palette, used on the radio page and the home radio panel. */
 .radio,
 .radio-panel {
-  --background: #171615;
-  --surface: #232120;
-  --text: #f3efe8;
-  --muted: #bdb5ab;
-  --accent: #e0895a;
-  --on-accent: #171615;
-  --border: #3a3633;
+  --background: #2b1b14;
+  --surface: #f4e3bd;
+  --text: #f7ead0;
+  --muted: #d9c39b;
+  --accent: #f2a03d;
+  --on-accent: #2b1b14;
+  --border: #f4e3bd;
+  --heading-font: "Shrikhand", Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -28,23 +38,21 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--body-font);
   font-size: 1.0625rem;
   line-height: 1.6;
 }
 
-h1, h2, h3 { line-height: 1.2; }
-h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 0 0 1rem; }
-.radio h1, .radio h2, .radio-panel h2 { font-family: Georgia, "Times New Roman", serif; }
+h1, h2, h3, h4 { line-height: 1.25; font-family: var(--heading-font); font-weight: 400; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); margin: 0 0 1rem; }
 
 a { color: var(--accent); }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 img { max-width: 100%; height: auto; }
 
 .skip-link { position: absolute; left: -999px; }
-.skip-link:focus { left: 1rem; top: 1rem; background: var(--surface); padding: 0.5rem; }
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--background); padding: 0.5rem; }
 
-/* Header, content and footer share the same width */
 .site-header, main, .site-footer {
   max-width: 62rem;
   margin: 0 auto;
@@ -60,57 +68,84 @@ img { max-width: 100%; height: auto; }
   gap: 0.75rem;
   padding-top: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 4px double var(--border);
 }
-.brand { font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+.brand { font-family: var(--heading-font); font-size: 1.5rem; color: var(--text); text-decoration: none; }
 .site-header ul { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
-.site-header nav a { color: var(--text); text-decoration: none; padding: 0.25rem 0; }
+.site-header nav a { color: var(--text); text-decoration: none; text-transform: uppercase; font-size: 0.95rem; letter-spacing: 0.05em; padding: 0.25rem 0; }
 .site-header nav a:hover,
 .site-header nav a[aria-current="page"] { border-bottom: 2px solid var(--accent); }
 
 section { margin: 3rem 0; }
-.hero { margin-top: 3.5rem; }
-.lead { font-size: 1.2rem; color: var(--muted); max-width: 40rem; }
+main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.3rem; }
+.hero { margin-top: 3rem; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 42rem; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
 .button {
   display: inline-block;
   padding: 0.6rem 1.1rem;
-  border: 2px solid var(--accent);
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--on-accent);
+  border: 2px solid var(--border);
+  background: var(--text);
+  color: var(--background);
+  box-shadow: 3px 3px 0 var(--accent);
   text-decoration: none;
-  font-weight: 600;
+  text-transform: uppercase;
+  font-weight: 700;
 }
-.button-outline { background: transparent; color: var(--accent); }
+.button-outline { background: transparent; color: var(--text); }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-  gap: 1.25rem;
-}
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.25rem;
-}
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem; }
+.card { background: var(--surface); border: 1px solid var(--border); box-shadow: 4px 4px 0 var(--border); padding: 1.25rem; }
 .card h2, .card h3 { margin-top: 0; }
 .card h3 ~ h3 { margin-top: 1rem; }
 
-.radio-panel {
-  background: var(--background);
-  color: var(--text);
-  border-radius: 12px;
-  padding: 0.5rem 1.5rem;
-}
+/* ---- Radio ---- */
 
-.episode { margin-bottom: 1.25rem; }
-.episode-date { color: var(--muted); margin: 0; }
-.episode audio { display: block; width: 100%; margin: 0.75rem 0; }
+/* Stripes across the top of the radio page and panel */
+.stripes { height: 1.5rem; background: linear-gradient(#f2a03d 0 33%, #d9622b 33% 66%, #a8341f 66%); }
+
+.radio-panel { background: var(--background); color: var(--text); padding: 0 1.25rem 1.25rem; }
+.radio-panel .stripes { margin: 0 -1.25rem; }
+.radio-panel a { color: var(--accent); }
+.radio h1, .radio h2 { color: var(--accent); }
+
+/* Two tall show panels side by side; one per row on a phone. */
+.shows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 42rem) { .shows { grid-template-columns: 1fr; } }
+
+.show {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: #2b1b14;
+  border: 3px solid #d9622b;
+  border-radius: 14px;
+  padding: 1.1rem;
+}
+.show h3 { font-size: 1.5rem; margin: 0.25rem 0 0; }
+.show h4 { margin: 0.5rem 0 0; font-weight: 700; font-family: var(--body-font); text-transform: uppercase; }
+.show p { margin: 0.4rem 0; }
+.show a { color: #99291c; }
+.show-number { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #99291c; }
+.show-date { font-style: italic; }
+.tracks { margin: 0.4rem 0; padding-left: 2.5rem; }
+.show-listen { margin-top: auto; padding-top: 0.75rem; border-top: 1px dashed #2b1b14; }
+.show audio { display: block; width: 100%; margin-bottom: 0.5rem; }
+
+.show-art { width: 100%; height: 9rem; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; }
+/* The cassette drawing used when a show has no artwork */
+.cassette {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  background: linear-gradient(#d9622b 0 25%, #f2a03d 25% 75%, #a8341f 75%);
+  border: 3px solid #2b1b14;
+}
+.reel { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #f4e3bd; border: 0.8rem dotted #2b1b14; outline: 4px solid #2b1b14; }
 
 /* Dashed boxes mark text you still need to write. */
-.placeholder { border: 1px dashed var(--muted); border-radius: 4px; padding: 0 0.3rem; color: var(--muted); }
+.placeholder { border: 1px dashed var(--muted); padding: 0 0.3rem; color: var(--muted); }
 
-.site-footer { border-top: 1px solid var(--border); color: var(--muted); padding-top: 1rem; padding-bottom: 2rem; }
+.site-footer { border-top: 4px double var(--border); color: var(--muted); padding-top: 1rem; padding-bottom: 2rem; }
