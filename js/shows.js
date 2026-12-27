@@ -13,7 +13,7 @@
 
 const shows = [
   {
-    title: "Harry",
+    title: "Harry Styles & Boogie Music",
     date: "2026-03-04",
     description: "",
     artwork: "",
@@ -36,7 +36,7 @@ const shows = [
     ]
   },
   {
-    title: "Stranger",
+    title: "Stranger Things & The Travelling Wilburys",
     date: "2026-02-25",
     description: "",
     artwork: "",
@@ -57,7 +57,7 @@ const shows = [
     ]
   },
   {
-    title: "Chappel",
+    title: "Chappell Roan & Simon and Garfunkel",
     date: "2026-02-18",
     description: "",
     artwork: "",
