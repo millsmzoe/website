@@ -28,16 +28,19 @@
   </header>
 
   <!-- The radio tuning dial across the top of this page -->
-  <div class="dial" aria-hidden="true">
-    <div class="dial-numbers"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
-    <div class="dial-needle"></div>
-    <div class="dial-sign">On air</div>
+  <!-- Drag, tap, scroll or use the arrow keys to tune it (js/dial.js). -->
+  <div class="dial">
+    <div class="dial-numbers" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+    <div class="dial-needle" aria-hidden="true"></div>
+    <div class="dial-sign" aria-hidden="true">On air</div>
+    <!-- 86 to 110 lines the needle up with the numbers above. -->
+    <input type="range" min="86" max="110" step="any" aria-label="Tune the radio to a show">
   </div>
 
   <main id="content">
     <section class="hero">
       <h1>ZoeOnZoe</h1>
-      <p class="lead">My show on University Radio Falmer. <span class="placeholder">Add a short description.</span></p>
+      <p class="lead">Everything and anyone can be related to Bob Dylan if you think about it. I will try to relate films, TV and anime to the goat through the songs and bad puns. The tracks may be eclectic but there shall be a common link.</p>
       <p><a href="https://www.urfonline.com/shows/8aafa3d6-b21f-4fda-ba0c-3cb4ecbc84f4">Show page on URF</a></p>
     </section>
 
@@ -56,5 +59,6 @@
 
   <script src="js/main.js"></script>
   <script src="js/shows.js"></script>
+  <script src="js/dial.js"></script>
 </body>
 </html>

@@ -197,19 +197,9 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
 
 .show-art { width: 100%; height: 9rem; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; }
 
-/* The vinyl record drawing used when a show has no artwork */
-.vinyl { display: flex; justify-content: center; align-items: center; }
-.record {
-  width: 9rem;
-  height: 9rem;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #1d2021 0 3%, transparent 3.5%),                      /* hole */
-    radial-gradient(circle, var(--show-colour, #fabd2f) 0 25%, transparent 25.5%), /* label */
-    conic-gradient(from 20deg, transparent 0 8%, #ffffff1f 13%, transparent 19% 58%, #ffffff1f 63%, transparent 69%), /* shine */
-    repeating-radial-gradient(circle, #111 0 2px, #2b2b2b 3px, #111 4px);          /* grooves */
-  box-shadow: 0 0 0 2px #665c54;
-}
+/* The ASCII-art record used when a show has no artwork. It needs a fixed-width font. */
+.vinyl { height: auto; width: max-content; max-width: 100%; margin: 0 auto 0.5rem; overflow: hidden; font: 700 0.68rem/1.05 var(--body-font); color: var(--muted); }
+.vinyl .label { color: var(--show-colour, var(--accent)); }
 
 /* Dashed boxes mark text you still need to write. */
 .placeholder { border: 1px dashed var(--muted); padding: 0 0.3rem; color: var(--muted); }
@@ -237,7 +227,7 @@ body.radio .show:nth-child(4n+4) { --show-colour: var(--blue); }  /* blue */
 body.radio .show h3 { color: var(--show-colour); }
 body.radio .show a { color: var(--show-colour); text-decoration-color: var(--show-colour); }
 body.radio h2 { color: var(--aqua); }
-body.radio .lead { border-left: 5px solid var(--red); padding-left: 0.9rem; }
+body.radio .lead { font-size: 0.95rem; border-left: 5px solid var(--red); padding-left: 0.9rem; }
 
 /* The tuning dial */
 .dial {
@@ -253,11 +243,11 @@ body.radio .lead { border-left: 5px solid var(--red); padding-left: 0.9rem; }
   border-bottom: 3px solid #1d2021;
 }
 .dial-numbers { display: flex; justify-content: space-around; padding-top: 0.25rem; font-weight: 700; font-size: 0.9rem; color: #ebdbb2; }
-.dial-needle { position: absolute; top: 0; bottom: 0; left: 63%; width: 4px; background: var(--red); box-shadow: 0 0 10px var(--red); }
+.dial-needle { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--red); box-shadow: 0 0 10px var(--red); }
 .dial-sign {
   position: absolute;
   top: 1.6rem;
-  left: calc(63% + 0.7rem);
+  margin: 0 0.7rem;
   padding: 0 0.5rem;
   background: var(--red);
   color: #1d2021;
@@ -265,7 +255,16 @@ body.radio .lead { border-left: 5px solid var(--red); padding-left: 0.9rem; }
   font-weight: 700;
   font-size: 0.8rem;
   text-transform: uppercase;
+  white-space: nowrap;
 }
+/* A dot on the dial for each show. */
+.station { position: absolute; top: 1.5rem; width: 0.7rem; height: 0.7rem; margin-left: -0.35rem; border-radius: 50%; background: var(--accent); }
+/* An invisible slider over the whole dial does the dragging, tapping and keyboard control. */
+.dial input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+.dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 4.5rem; }
+.dial input::-moz-range-thumb { width: 4px; height: 4.5rem; border: 0; }
+.dial:focus-within { outline: 3px solid var(--text); outline-offset: -3px; }
+.show.tuned { box-shadow: 0 0 0 4px var(--show-colour); }
 
 /* Light mode for the drawings and the tuning dial */
 [data-theme="light"] body.radio { background-image: url("../images/stars-light.svg"); }
