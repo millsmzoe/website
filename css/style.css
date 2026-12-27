@@ -8,12 +8,12 @@
 
 /* Colours are from the Gruvbox dark palette, with yellow as the accent. */
 :root {
-  --background: #1d2021;
-  --surface: #282828;
+  --background: #282828;
+  --surface: #3c3836;
   --text: #ebdbb2;
   --muted: #bdae93;
   --accent: #fabd2f;      /* yellow */
-  --border: #a89984;
+  --border: #665c54;
   --body-font: "Courier Prime", "Courier New", monospace;
   --heading-font: "Special Elite", "Courier New", monospace;
 }
@@ -21,6 +21,8 @@
 /* The radio page and the home radio panel use a chunkier heading font. */
 .radio,
 .radio-panel {
+  --background: #1d2021;
+  --surface: #282828;
   --heading-font: "Shrikhand", Georgia, serif;
 }
 
@@ -28,7 +30,7 @@
 
 body {
   margin: 0;
-  background: var(--background) url("../images/stars.svg");
+  background: var(--background);
   color: var(--text);
   font-family: var(--body-font);
   font-size: 1.0625rem;
@@ -40,7 +42,7 @@ h1 { font-size: clamp(2rem, 6vw, 3.1rem); margin: 0 0 1rem; }
 
 a { color: var(--text); text-decoration: underline var(--accent) 3px; text-underline-offset: 3px; }
 .radio a, .radio-panel a { color: var(--accent); }
-a.button { text-decoration: none; color: #1d2021; }
+a.button { text-decoration: none; color: #282828; }
 a.button-outline { color: var(--text); }
 a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 img { max-width: 100%; height: auto; }
@@ -82,7 +84,7 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
   padding: 0.6rem 1.1rem;
   border: 2px solid var(--border);
   background: var(--accent);
-  color: #1d2021;
+  color: #282828;
   box-shadow: 3px 3px 0 var(--border);
   text-decoration: none;
   text-transform: uppercase;
@@ -143,8 +145,15 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
 
 .site-footer { border-top: 4px double var(--border); color: var(--muted); padding-top: 1rem; padding-bottom: 2rem; }
 
-/* A small star either side of the page titles and after the site name. */
-h1::before { content: "\2736\00a0"; color: var(--accent); font-size: 0.6em; }
-h1::after { content: "\00a0\2736"; color: var(--accent); font-size: 0.6em; }
-.brand::after { content: " \2736"; color: var(--accent); font-size: 0.75em; }
-.radio-panel h2::after { content: " \2736"; }
+/* Hand-drawn stars, on the radio page only. */
+body.radio { background-image: url("../images/stars.svg"); }
+.radio h1::before,
+.radio h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  background: url("../images/star-title.svg") center / contain no-repeat;
+}
+.radio h1::before { margin-right: 0.3em; transform: rotate(-12deg); }
+.radio h1::after { margin-left: 0.3em; transform: rotate(18deg) scale(0.75); }
