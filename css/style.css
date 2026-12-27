@@ -16,7 +16,7 @@
   --purple: #d3869b;
   --blue: #83a598;
   --link: #fabd2f;        /* links on the radio page */
-  --background: #282828;
+  --background: #1d2021;
   --surface: #3c3836;
   --text: #ebdbb2;
   --muted: #bdae93;
@@ -26,10 +26,9 @@
   --heading-font: "Special Elite", "Courier New", monospace;
 }
 
-/* The radio page and the home radio panel use a chunkier heading font. */
+/* The radio page and the home radio panel use darker boxes and a chunkier heading font. */
 .radio,
 .radio-panel {
-  --background: #1d2021;
   --surface: #282828;
   --heading-font: "Shrikhand", Georgia, serif;
 }
@@ -37,7 +36,7 @@
 /* Light mode: the same colour names, with Gruvbox light values. */
 [data-theme="light"] {
   color-scheme: light;
-  --background: #fbf1c7;
+  --background: #f9f5d7;
   --surface: #f2e5bc;
   --text: #3c3836;
   --muted: #665c54;
@@ -51,7 +50,6 @@
 }
 [data-theme="light"] .radio,
 [data-theme="light"] .radio-panel {
-  --background: #f9f5d7;
   --surface: #fbf1c7;
 }
 
@@ -169,7 +167,7 @@ a.button:hover, a.button:focus-visible { background: var(--accent); color: var(-
 
 /* ---- Radio ---- */
 
-.radio-panel { background: var(--background); color: var(--text); padding: 0.25rem 1.25rem; }
+.radio-panel { background: var(--surface); color: var(--text); padding: 0.25rem 1.25rem; }
 .radio-panel h2 { color: var(--orange); }
 .radio h1, .radio h2 { color: var(--link); }
 
