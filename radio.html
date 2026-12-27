@@ -13,7 +13,7 @@
 <body class="radio">
   <a class="skip-link" href="#content">Skip to content</a>
 
-  <!-- The header is the same on every page. If you change it, change all five. -->
+  <!-- The header is the same on every page. If you change it, change every page, including 404.html. -->
   <header class="site-header">
     <a class="brand" href="index.html">Zoe</a>
     <span class="meta">engineering &middot; radio</span>
@@ -31,13 +31,13 @@
 
   <!-- The radio tuning dial across the top of this page -->
   <!-- Drag, tap, scroll or use the arrow keys to tune it (js/dial.js). -->
-  <div class="dial">
+  <section class="dial" aria-label="Radio tuner">
     <div class="dial-numbers" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
     <div class="dial-needle" aria-hidden="true"></div>
     <div class="dial-sign" aria-hidden="true">On air</div>
     <!-- 86 to 110 lines the needle up with the numbers above. -->
     <input type="range" min="86" max="110" step="any" aria-label="Tune the radio to a show">
-  </div>
+  </section>
 
   <main id="content">
     <section class="hero">
