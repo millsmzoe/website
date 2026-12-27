@@ -5,6 +5,7 @@
 @font-face { font-family: "Courier Prime"; font-weight: 700; font-display: swap; src: url("../fonts/courier-prime-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Special Elite"; font-display: swap; src: url("../fonts/special-elite-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Shrikhand"; font-display: swap; src: url("../fonts/shrikhand-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Righteous"; font-display: swap; src: url("../fonts/righteous-latin-400-normal.woff2") format("woff2"); }
 
 
 /* Colours are from the Gruvbox palette, with aqua as the accent. Dark is the default. */
@@ -172,6 +173,7 @@ a.button:hover, a.button:focus-visible { background: var(--accent); color: var(-
 .radio-panel { background: var(--background); color: var(--text); padding: 0.25rem 1.25rem; }
 .radio-panel h2 { color: var(--orange); }
 .radio h1, .radio h2 { color: var(--link); }
+.radio h1, .show h3, .show-name { font-family: "Righteous", var(--heading-font); }
 
 /* Two tall show panels side by side; one per row on a phone. */
 .shows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
@@ -192,26 +194,6 @@ a.button:hover, a.button:focus-visible { background: var(--accent); color: var(-
 .show-number { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--show-colour, var(--link)); }
 .show-date { font-style: italic; }
 .tracks { margin: 0.4rem 0; padding-left: 2.5rem; }
-.show-listen { margin-top: auto; padding-top: 0.75rem; border-top: 1px dashed var(--border); }
-
-/* The audio player takes the colour of its show. */
-.player { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; --colour: var(--show-colour, #fabd2f); }
-.play { flex: none; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--colour); cursor: pointer; position: relative; }
-.play::before { /* triangle */
-  content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
-  border-style: solid; border-width: 0.5rem 0 0.5rem 0.8rem; border-color: transparent transparent transparent var(--background);
-}
-.play.playing::before { /* two bars */
-  left: 50%; width: 0.75rem; height: 0.95rem; border-width: 0 0.25rem; border-color: var(--background);
-}
-.seek { flex: 1 1 6rem; min-width: 0; height: 1.5rem; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
-.seek::-webkit-slider-runnable-track { height: 0.4rem; border-radius: 0.2rem; background: linear-gradient(90deg, var(--colour) var(--done, 0%), var(--border) var(--done, 0%)); }
-.seek::-webkit-slider-thumb { -webkit-appearance: none; width: 1rem; height: 1rem; margin-top: -0.3rem; border-radius: 50%; background: var(--colour); }
-.seek::-moz-range-track { height: 0.4rem; border-radius: 0.2rem; background: var(--border); }
-.seek::-moz-range-progress { height: 0.4rem; border-radius: 0.2rem; background: var(--colour); }
-.seek::-moz-range-thumb { width: 1rem; height: 1rem; border: 0; border-radius: 50%; background: var(--colour); }
-.play:focus-visible, .seek:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-.time { font-size: 0.85rem; white-space: nowrap; margin-left: auto; }
 
 .show-art { width: 100%; height: 9rem; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; }
 
@@ -275,6 +257,11 @@ body.radio .lead { font-size: 0.95rem; border-left: 5px solid var(--red); paddin
   font-size: 0.8rem;
   text-transform: uppercase;
   white-space: nowrap;
+  max-width: calc(50% - 1.4rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 1;
+  pointer-events: none;
 }
 /* A dot on the dial for each show. */
 .station { position: absolute; top: 1.5rem; width: 0.7rem; height: 0.7rem; margin-left: -0.35rem; border-radius: 50%; background: var(--accent); }
