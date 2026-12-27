@@ -7,7 +7,7 @@
 //     title: "Name of this show",
 //     date: "2027-01-15",              // year-month-day
 //     description: "One or two sentences about it.",
-//     artwork: "images/my-show.jpg",   // or "" for the cassette drawing
+//     artwork: "images/my-show.jpg",   // or "" for the vinyl drawing
 //     tracks: ["Artist - Song", "Artist - Song"],   // or [] for none
 //     audioUrl: audioFolder + "my-show.mp3"
 //   },
@@ -77,10 +77,9 @@ function makeShow(show, number) {
     image.src = show.artwork;
     image.alt = "";
   } else {
-    const cassette = addElement(panel, "div", "show-art cassette");
-    cassette.setAttribute("aria-hidden", "true");
-    addElement(cassette, "span", "reel");
-    addElement(cassette, "span", "reel");
+    const sleeve = addElement(panel, "div", "show-art vinyl");
+    sleeve.setAttribute("aria-hidden", "true");
+    addElement(sleeve, "span", "record");
   }
 
   addElement(panel, "p", "show-number", "Show " + String(number).padStart(2, "0"));

@@ -115,30 +115,34 @@ main > section > h2 { border-bottom: 1px dashed var(--muted); padding-bottom: 0.
   flex-direction: column;
   background: var(--surface);
   color: var(--text);
-  border: 3px solid #d79921;
+  border: 3px solid var(--show-colour, #d79921);
   border-radius: 14px;
   padding: 1.1rem;
 }
 .show h3 { font-size: 1.5rem; margin: 0.25rem 0 0; }
 .show h4 { margin: 0.5rem 0 0; font-weight: 700; font-family: var(--body-font); text-transform: uppercase; }
 .show p { margin: 0.4rem 0; }
-.show-number { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+.show-number { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--show-colour, var(--accent)); }
 .show-date { font-style: italic; }
 .tracks { margin: 0.4rem 0; padding-left: 2.5rem; }
 .show-listen { margin-top: auto; padding-top: 0.75rem; border-top: 1px dashed var(--border); }
 .show audio { display: block; width: 100%; margin-bottom: 0.5rem; }
 
 .show-art { width: 100%; height: 9rem; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; }
-/* The cassette drawing used when a show has no artwork */
-.cassette {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 3rem;
-  background: linear-gradient(#b57614 0 25%, #fabd2f 25% 75%, #d79921 75%);
-  border: 3px solid #1d2021;
+
+/* The vinyl record drawing used when a show has no artwork */
+.vinyl { display: flex; justify-content: center; align-items: center; }
+.record {
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #1d2021 0 3%, transparent 3.5%),                      /* hole */
+    radial-gradient(circle, var(--show-colour, #fabd2f) 0 25%, transparent 25.5%), /* label */
+    conic-gradient(from 20deg, transparent 0 8%, #ffffff1f 13%, transparent 19% 58%, #ffffff1f 63%, transparent 69%), /* shine */
+    repeating-radial-gradient(circle, #111 0 2px, #2b2b2b 3px, #111 4px);          /* grooves */
+  box-shadow: 0 0 0 2px #665c54;
 }
-.reel { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #ebdbb2; border: 0.8rem dotted #282828; outline: 4px solid #282828; }
 
 /* Dashed boxes mark text you still need to write. */
 .placeholder { border: 1px dashed var(--muted); padding: 0 0.3rem; color: var(--muted); }
@@ -157,3 +161,40 @@ body.radio { background-image: url("../images/stars.svg"); }
 }
 .radio h1::before { margin-right: 0.3em; transform: rotate(-12deg); }
 .radio h1::after { margin-left: 0.3em; transform: rotate(18deg) scale(0.75); }
+
+/* ---- Radio page colours (bright Gruvbox) ---- */
+body.radio .show:nth-child(4n+1) { --show-colour: #fe8019; }  /* orange */
+body.radio .show:nth-child(4n+2) { --show-colour: #8ec07c; }  /* aqua */
+body.radio .show:nth-child(4n+3) { --show-colour: #d3869b; }  /* purple */
+body.radio .show:nth-child(4n+4) { --show-colour: #83a598; }  /* blue */
+body.radio .show h3 { color: var(--show-colour); }
+body.radio .show a { color: var(--show-colour); text-decoration-color: var(--show-colour); }
+body.radio h2 { color: #8ec07c; }
+body.radio .lead { border-left: 5px solid #fb4934; padding-left: 0.9rem; }
+
+/* The tuning dial */
+.dial {
+  position: relative;
+  height: 4.5rem;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, #ebdbb2 0 2px, transparent 2px 3rem) 0 2.1rem / 100% 1.1rem no-repeat,
+    repeating-linear-gradient(90deg, #a89984 0 1px, transparent 1px 0.6rem) 0 2.55rem / 100% 0.65rem no-repeat,
+    linear-gradient(90deg, #fb4934 0 16.6%, #fe8019 0 33.3%, #fabd2f 0 50%, #b8bb26 0 66.6%, #8ec07c 0 83.3%, #83a598 0) bottom / 100% 0.6rem no-repeat,
+    #3c3836;
+  border-bottom: 3px solid #1d2021;
+}
+.dial-numbers { display: flex; justify-content: space-around; padding-top: 0.25rem; font-weight: 700; font-size: 0.9rem; color: #ebdbb2; }
+.dial-needle { position: absolute; top: 0; bottom: 0; left: 63%; width: 4px; background: #fb4934; box-shadow: 0 0 10px #fb4934; }
+.dial-sign {
+  position: absolute;
+  top: 1.6rem;
+  left: calc(63% + 0.7rem);
+  padding: 0 0.5rem;
+  background: #fb4934;
+  color: #1d2021;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
