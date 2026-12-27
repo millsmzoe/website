@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <!-- The hand-drawn title star from the radio page. Darker yellow on light browsers so it stays visible. -->
+  <style>path { stroke: #fabd2f } @media (prefers-color-scheme: light) { path { stroke: #b57614 } }</style>
+  <path d="M17.6 5.4Q25.8 18.9 29.8 30.9Q18.6 25.1 5.7 18.6Q18.2 14.3 33.7 14.1Q21.0 26.6 12.5 35.5Q15.6 24.4 17.0 9.3" transform="translate(-.5 -2)" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
