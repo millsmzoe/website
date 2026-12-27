@@ -1,0 +1,116 @@
+/* Shared styles for every page.
+   Change the colours here and they change across the whole site. */
+:root {
+  --background: #faf8f5;
+  --surface: #ffffff;
+  --text: #1f1f1f;
+  --muted: #5c5752;
+  --accent: #9c4a1a;
+  --on-accent: #ffffff;
+  --border: #e4ded6;
+}
+
+/* The radio page (and the radio panel on the home page) use a darker palette. */
+.radio,
+.radio-panel {
+  --background: #171615;
+  --surface: #232120;
+  --text: #f3efe8;
+  --muted: #bdb5ab;
+  --accent: #e0895a;
+  --on-accent: #171615;
+  --border: #3a3633;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 0 0 1rem; }
+.radio h1, .radio h2, .radio-panel h2 { font-family: Georgia, "Times New Roman", serif; }
+
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--surface); padding: 0.5rem; }
+
+/* Header, content and footer share the same width */
+.site-header, main, .site-footer {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+.site-header ul { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
+.site-header nav a { color: var(--text); text-decoration: none; padding: 0.25rem 0; }
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] { border-bottom: 2px solid var(--accent); }
+
+section { margin: 3rem 0; }
+.hero { margin-top: 3.5rem; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 40rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.button-outline { background: transparent; color: var(--accent); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.card h2, .card h3 { margin-top: 0; }
+.card h3 ~ h3 { margin-top: 1rem; }
+
+.radio-panel {
+  background: var(--background);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 0.5rem 1.5rem;
+}
+
+.episode { margin-bottom: 1.25rem; }
+.episode-date { color: var(--muted); margin: 0; }
+.episode audio { display: block; width: 100%; margin: 0.75rem 0; }
+
+/* Dashed boxes mark text you still need to write. */
+.placeholder { border: 1px dashed var(--muted); border-radius: 4px; padding: 0 0.3rem; color: var(--muted); }
+
+.site-footer { border-top: 1px solid var(--border); color: var(--muted); padding-top: 1rem; padding-bottom: 2rem; }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radio | Zoe</title>
+  <meta name="description" content="Zoe's radio show on University Radio Falmer: listen and download episodes.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="radio">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- The header is the same on every page. If you change it, change all five. -->
+  <header class="site-header">
+    <a class="brand" href="index.html">Zoe</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="radio.html" aria-current="page">Radio</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="hero">
+      <h1>On air</h1>
+      <p class="lead">My show on University Radio Falmer. <span class="placeholder">Add the show name and a short description.</span></p>
+      <p><a href="https://www.urfonline.com/shows/8aafa3d6-b21f-4fda-ba0c-3cb4ecbc84f4">Show page on URF</a></p>
+    </section>
+
+    <section>
+      <h2>Episodes</h2>
+      <!-- Filled in by js/episodes.js. Add new episodes in that file, not here. -->
+      <div id="episode-list">
+        <p>Turn on JavaScript to see the episodes.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Zoe</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/episodes.js"></script>
+</body>
+</html>
