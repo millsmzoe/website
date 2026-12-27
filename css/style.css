@@ -224,8 +224,24 @@ a.button:hover, a.button:focus-visible { background: var(--accent); color: var(-
 
 .site-footer { border-top: 4px double var(--border); color: var(--muted); padding-top: 1rem; padding-bottom: 2rem; }
 
-/* Hand-drawn stars, on the radio page only. */
-body.radio { background-image: url("../images/stars.svg"); }
+/* Hand-drawn stars behind every page, in two layers. The far layer is smaller, fainter
+   and moves less when you scroll, which gives the parallax effect (--scroll comes from js/main.js). */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2; /* behind the card shadows, which are at -1 */
+  pointer-events: none;
+}
+body::before { background-image: url("../images/stars.svg"); opacity: 0.8; }
+body::after { background-image: url("../images/stars-far.svg"); background-size: 570px; background-position: 300px 200px; opacity: 0.5; }
+@media (prefers-reduced-motion: no-preference) {
+  body::before { background-position-y: calc(var(--scroll, 0) * -0.4px); }
+  body::after { background-position-y: calc(200px - var(--scroll, 0) * 0.15px); }
+}
+
+/* Stars by the radio page title. */
 .radio h1::before,
 .radio h1::after {
   content: "";
@@ -286,7 +302,8 @@ body.radio .lead { font-size: 0.95rem; border-left: 5px solid var(--red); paddin
 .show.tuned { box-shadow: 0 0 0 4px var(--show-colour); }
 
 /* Light mode for the drawings and the tuning dial */
-[data-theme="light"] body.radio { background-image: url("../images/stars-light.svg"); }
+[data-theme="light"] body::before { background-image: url("../images/stars-light.svg"); }
+[data-theme="light"] body::after { background-image: url("../images/stars-far-light.svg"); }
 [data-theme="light"] .radio h1::before,
 [data-theme="light"] .radio h1::after { background-image: url("../images/star-title-light.svg"); }
 [data-theme="light"] .dial { --tick: #3c3836; background-color: #ebdbb2; border-bottom-color: var(--border); }
@@ -296,8 +313,8 @@ body.radio .lead { font-size: 0.95rem; border-left: 5px solid var(--red); paddin
 /* The dial needs JavaScript, so leave it out without it. */
 html:not(.js) .dial { display: none; }
 
-/* Keep the background stars from running through the text at the top of the radio page. */
-.radio .hero > * { width: fit-content; background-color: var(--background); }
+/* Keep the background stars from running through the text at the top of a page. */
+.hero > * { width: fit-content; background-color: var(--background); }
 
 /* Printing: black on white, without the menu and buttons. */
 @media print {
@@ -306,7 +323,7 @@ html:not(.js) .dial { display: none; }
   h1 { font-size: 20pt; }
   .site-header { position: static; }
   .site-header nav, .site-header .theme, .meta, .skip-link, .button, .site-footer, .dial { display: none; }
-  .card::after { display: none; }
+  .card::after, body::before, body::after { display: none; }
   section { margin: 1.25rem 0; }
   h2, h3 { break-after: avoid; }
 }

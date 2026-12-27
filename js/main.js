@@ -12,3 +12,10 @@ function showDate() {
 }
 showDate();
 setInterval(showDate, 60000);
+
+// Tell the CSS how far the page is scrolled, so the background stars can drift.
+function moveStars() {
+  document.documentElement.style.setProperty("--scroll", window.scrollY);
+}
+addEventListener("scroll", moveStars, { passive: true });
+moveStars();
