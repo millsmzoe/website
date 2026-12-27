@@ -13,9 +13,27 @@ function showDate() {
 showDate();
 setInterval(showDate, 60000);
 
-// Tell the CSS how far the page is scrolled, so the background stars can drift.
-function moveStars() {
-  document.documentElement.style.setProperty("--scroll", window.scrollY);
+// Tell the CSS where the background stars should be. After a scroll they glide on
+// and ease to a stop, instead of moving in lockstep with the page.
+let starsAt = window.scrollY;
+let lastFrame = 0; // 0 means the stars are at rest
+
+function driftStars(now) {
+  const step = 1 - Math.exp((lastFrame - now) / 500); // 500ms: bigger drifts longer
+  starsAt += (window.scrollY - starsAt) * step;
+  lastFrame = now;
+  if (Math.abs(window.scrollY - starsAt) < 0.5) {
+    starsAt = window.scrollY;
+    lastFrame = 0;
+  } else {
+    requestAnimationFrame(driftStars);
+  }
+  document.documentElement.style.setProperty("--scroll", starsAt);
 }
-addEventListener("scroll", moveStars, { passive: true });
-moveStars();
+
+addEventListener("scroll", () => {
+  if (lastFrame) return; // already drifting
+  lastFrame = performance.now();
+  requestAnimationFrame(driftStars);
+}, { passive: true });
+document.documentElement.style.setProperty("--scroll", starsAt);
