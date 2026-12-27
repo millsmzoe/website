@@ -7,8 +7,6 @@
 @font-face { font-family: "Shrikhand"; font-display: swap; src: url("../fonts/shrikhand-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Righteous"; font-display: swap; src: url("../fonts/righteous-latin-400-normal.woff2") format("woff2"); }
 
-@font-face { font-family: "IM Fell English"; font-weight: 400; font-display: swap; src: url("../fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "IM Fell English"; font-style: italic; font-display: swap; src: url("../fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); }
 
 /* Colours are from the Gruvbox palette, with aqua as the accent. Dark is the default. */
 :root {
@@ -19,7 +17,6 @@
   --purple: #d3869b;
   --blue: #83a598;
   --link: #fabd2f;        /* links on the radio page */
-  --header-font: "IM Fell English", "Palatino Linotype", Palatino, Georgia, serif;
   --background: #282828;
   --surface: #3c3836;
   --text: #ebdbb2;
@@ -98,16 +95,19 @@ main, .site-footer {
   padding: 0.9rem clamp(1.25rem, 3vw, 2rem);
   background: var(--background);
   border-bottom: 1px solid var(--border);
-  font: italic 1.15rem/1.3 var(--header-font);
+  font: 1.15rem/1.3 var(--body-font);
 }
 /* On a phone the switch sits top right and the links get their own row. */
 @media (max-width: 47.99rem) {
+  .site-header { font-size: 1rem; }
+  .site-header nav ul { column-gap: 0.75rem; }
+  .brand { flex-basis: 100%; }
   .site-header nav { order: 1; flex-basis: 100%; margin-left: 0; }
   .theme { margin-left: auto; }
 }
 /* The bar stays at the top while you scroll, except on small screens. */
 @media (min-width: 48rem) { .site-header { position: sticky; top: 0; z-index: 2; } }
-.brand { font: normal 2.6rem/1 var(--header-font); color: var(--text); text-decoration: none; }
+.brand { font: 2.6rem/1 var(--body-font); color: var(--text); text-decoration: none; }
 .radio .brand { color: var(--text); }
 .meta { color: var(--muted); }
 .site-header nav { margin-left: auto; }
@@ -117,8 +117,12 @@ main, .site-footer {
 .site-header nav a[aria-current="page"] { color: var(--text); border-bottom: 2px solid var(--accent); }
 .theme { display: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
 .js .theme { display: inline; }
-.theme::before { content: "[ ] "; font: normal 0.85rem var(--body-font); }
-.theme[aria-pressed="true"]::before { content: "[x] "; }
+/* The switch is a sun in light mode and a moon in dark mode. Its word is hidden but still read aloud. */
+.theme { font-size: 0; align-self: center; }
+.theme::before { content: ""; display: block; width: 1.4rem; height: 1.4rem; background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='5' fill='black'/%3E%3Cpath d='M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1'/%3E%3C/svg%3E") center / contain no-repeat; }
+.theme[aria-pressed="true"]::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A9 9 0 0 1 9.5 4a9 9 0 1 0 10.5 10.5z'/%3E%3C/svg%3E"); transform: rotate(360deg); }
+@media (prefers-reduced-motion: no-preference) { .theme::before { transition: transform 0.4s; } }
 .theme:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
 section { margin: 3rem 0; }
