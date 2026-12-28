@@ -19,6 +19,7 @@ Download the repository and double-click `index.html`.
 | Page text | `index.html`, `radio.html`, `cv.html`, `projects.html`, `about.html`, `404.html` |
 | Colours and layout (light and dark) | `css/style.css` |
 | Radio shows (there is a template at the top) | `js/shows.js` |
+| Kindle test page (at `/kindle`) | `kindle.html` |
 | Photos and drawings | `images/` |
 | CV PDF | `documents/cv.pdf` |
 | Cloudflare settings | `wrangler.jsonc`, `.assetsignore` |

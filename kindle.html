@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Kindle test | Bumble Bee</title>
+  <!-- Stands alone on purpose: the Kindle's browser is old, so no shared CSS, fonts or scripts. -->
+  <style>
+    body { margin: 0; padding: 16px; font-family: monospace; font-size: 18px; color: #000; background: #fff; }
+    h1 { font-size: 26px; margin: 0 0 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { border: 2px solid #000; padding: 6px 8px; text-align: left; vertical-align: top; word-break: break-word; }
+    th { width: 45%; }
+  </style>
+</head>
+<body>
+  <h1>Bumble Bee: Kindle test</h1>
+  <p>Wait a few seconds, then take a photo of the whole page (scroll down for the rest).</p>
+  <table id="results"></table>
+  <noscript><p>JavaScript is off or not supported.</p></noscript>
+
+  <!-- Old-style JavaScript only (var, no arrows), so this runs even on a very old browser. -->
+  <script>
+  (function () {
+    var table = document.getElementById('results');
+
+    function row(name, value) {
+      var tr = table.insertRow(-1);
+      var th = document.createElement('th');
+      th.appendChild(document.createTextNode(name));
+      tr.appendChild(th);
+      var td = tr.insertCell(-1);
+      td.appendChild(document.createTextNode(value));
+      return td;
+    }
+    function yes(test) {
+      try { return test() ? 'yes' : 'NO'; } catch (e) { return 'NO'; }
+    }
+    function css(prop, value) {
+      var el = document.createElement('div');
+      el.style.cssText = prop + ':' + value;
+      return el.style.length > 0;
+    }
+
+    row('Page size', window.innerWidth + ' x ' + window.innerHeight);
+    row('Screen size', screen.width + ' x ' + screen.height);
+    row('Pixel ratio', String(window.devicePixelRatio || 'unknown'));
+    row('Kindle clock', new Date().toString());
+    row('Modern JavaScript', yes(function () { return new Function('let a = () => 1; return a()')(); }));
+    row('fetch', yes(function () { return window.fetch; }));
+    row('Flexbox layout', yes(function () { return css('display', 'flex'); }));
+    row('Grid layout', yes(function () { return css('display', 'grid'); }));
+    row('Pixel drawing (canvas)', yes(function () { return document.createElement('canvas').getContext('2d'); }));
+    row('SVG pictures', yes(function () { return document.createElementNS('http://www.w3.org/2000/svg', 'svg').createSVGRect; }));
+    row('Saves settings', yes(function () {
+      localStorage.setItem('kindle-test', '1');
+      localStorage.removeItem('kindle-test');
+      return true;
+    }));
+
+    var battery = row('Battery level', 'NO: this browser does not share it');
+    function showBattery(b) { battery.firstChild.data = Math.round(b.level * 100) + '%'; }
+    if (navigator.getBattery) {
+      navigator.getBattery().then(showBattery, function () {});
+    } else if (navigator.battery) {
+      showBattery(navigator.battery);
+    }
+
+    // Real request for Worthing, to prove the Kindle can fetch live weather itself.
+    var weather = row('Live weather', 'checking...');
+    var xhr = new XMLHttpRequest();
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) { return; }
+      try {
+        weather.firstChild.data = 'yes: ' + JSON.parse(xhr.responseText).current.temperature_2m + ' C in Worthing';
+      } catch (e) {
+        weather.firstChild.data = 'NO (status ' + xhr.status + ')';
+      }
+    };
+    xhr.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=50.81&longitude=-0.37&current=temperature_2m');
+    xhr.send();
+
+    row('Browser name', navigator.userAgent);
+  }());
+  </script>
+</body>
+</html>
