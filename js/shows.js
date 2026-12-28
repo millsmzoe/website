@@ -13,7 +13,7 @@
 
 const shows = [
   {
-    title: "Sinéad O'Connor & Prince",
+    title: "Sinéad O'Connor & RSD",
     date: "2026-04-15",
     description: "A welcome-back show. I start with Sinéad O'Connor, then follow Nothing Compares 2 U to the man who wrote it, Prince. Prince was a huge Joni Mitchell fan, and Joni wrote Coyote while touring with Bob Dylan's Rolling Thunder Revue, so there we are. After that: the records I'm hoping to grab on Record Store Day, and a few friends on the mic.",
     artwork: "",
@@ -209,6 +209,39 @@ function addVinyl(parent) {
   });
 }
 
+// A hand-drawn star: a filled shape, then a looser second pen stroke round it.
+const starArt = `<svg viewBox="0 0 200 200" aria-hidden="true">
+<path class="fill" d="M99 6Q117 27 139 50Q166 61 195 73Q180 100 162 126Q163 154 158 186Q128 180 101 172Q72 179 41 185Q41 155 36 126Q19 101 5 75Q33 63 61 50Q79 29 99 6Z"/>
+<path d="M95 13Q120 30 136 55Q169 60 190 79Q173 101 167 124Q158 157 161 180Q130 183 98 167Q74 184 46 180Q37 154 42 122Q24 98 10 70Q38 66 58 53Q84 33 104 10"/>
+</svg>`;
+
+// The "Read more" button and the star-shaped pop-up holding the description.
+function addDescription(panel, show) {
+  const button = addElement(panel, "button", "button read-more", "Read more \u2605");
+  button.type = "button";
+  button.setAttribute("aria-haspopup", "dialog");
+
+  const popup = addElement(panel, "dialog", "star-popup");
+  popup.setAttribute("aria-label", "About " + show.title);
+  popup.innerHTML = starArt; // fixed drawing above; show text is added with textContent
+  const note = addElement(popup, "div", "star-note");
+  addElement(note, "p", "", show.description);
+  const close = addElement(note, "button", "star-close", "close \u00d7");
+  close.type = "button";
+
+  // Peel the sticker off first, then really close. With animations off, close at once.
+  const peel = () => {
+    popup.classList.add("closing");
+    if (!popup.getAnimations().length) popup.close();
+  };
+  button.addEventListener("click", () => popup.showModal());
+  close.addEventListener("click", peel);
+  popup.addEventListener("click", event => { if (!note.contains(event.target)) peel(); });
+  popup.addEventListener("cancel", event => { event.preventDefault(); peel(); }); // Esc key
+  popup.addEventListener("animationend", () => { if (popup.classList.contains("closing")) popup.close(); });
+  popup.addEventListener("close", () => popup.classList.remove("closing"));
+}
+
 // Builds the panel for one show.
 function makeShow(show, number) {
   const panel = document.createElement("article");
@@ -225,7 +258,7 @@ function makeShow(show, number) {
   addElement(panel, "p", "show-number", "Show " + String(number).padStart(2, "0"));
   addElement(panel, "h3", "", show.title);
   addElement(panel, "p", "show-date", formatDate(show.date));
-  if (show.description) addElement(panel, "p", "", show.description);
+  if (show.description) addDescription(panel, show);
 
   if (show.tracks && show.tracks.length > 0) {
     addElement(panel, "h4", "", "Tracklist");
