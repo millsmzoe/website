@@ -13,9 +13,69 @@
 
 const shows = [
   {
+    title: "Sinéad O'Connor & RSD",
+    date: "2026-04-15",
+    description: "A welcome-back show. I start with Sinéad O'Connor, then follow Nothing Compares 2 U to the man who wrote it, Prince. Prince was a huge Joni Mitchell fan, and Joni wrote Coyote while touring with Bob Dylan's Rolling Thunder Revue, so there we are. After that: the records I'm hoping to grab on Record Store Day, and a few friends on the mic.",
+    artwork: "",
+    tracks: [
+      "Pearl Brothers - Ikasuze! Positive Thinking",
+      "Sinéad O'Connor - Mandinka",
+      "Sinéad O'Connor - Nothing Compares 2 U",
+      "Prince - When Doves Cry",
+      "Prince - Paisley Park",
+      "Joni Mitchell - A Case of You",
+      "Joni Mitchell - Coyote",
+      "Bob Dylan - Tonight I'll Be Staying Here with You (live, Rolling Thunder)",
+      "Peter Gabriel - Sledgehammer",
+      "Sophie Ellis-Bextor - Murder on the Dancefloor",
+      "Charli xcx - party 4 u"
+    ]
+  },
+  {
+    title: "Evangelion",
+    date: "2026-03-18",
+    description: "My favourite anime of all time, linked back to Bob. We go from the Evangelion soundtrack to Hikaru Utada, on to Charlie Puth, then to Marvin Gaye and What's Going On, and finally The Times They Are a-Changin'. The second half is what I've had on repeat lately, from Nujabes to George Harrison and B.B. King.",
+    artwork: "",
+    tracks: [
+      "Shiro Sagisu - Misato",
+      "Hikaru Utada - One Last Kiss",
+      "Hikaru Utada - Automatic",
+      "Charlie Puth & Hikaru Utada - Home",
+      "Charlie Puth - Attention",
+      "Charlie Puth - Marvin Gaye (feat. Meghan Trainor)",
+      "Marvin Gaye - What's Going On",
+      "Bob Dylan - The Times They Are a-Changin'",
+      "John Lennon - I Know (I Know)",
+      "Nujabes - Luv(sic) Part 2 (feat. Shing02)",
+      "George Harrison - Any Road",
+      "B.B. King - How Blue Can You Get?"
+    ]
+  },
+  {
+    title: "Cillian Murphy & Jim Croce",
+    date: "2026-03-11",
+    description: "The one where my brain went blank. Cillian Murphy leads to Oppenheimer, Christopher Nolan and Robert Pattinson, then Twilight, Radiohead and, via a very homesick alien, Subterranean Homesick Blues. The second half belongs to Jim Croce: a student DJ like me, who wrote beautifully about ordinary life.",
+    artwork: "",
+    tracks: [
+      "Ludwig Göransson - Can You Hear the Music",
+      "Muse - Supermassive Black Hole",
+      "Radiohead - 15 Step",
+      "Radiohead - The National Anthem",
+      "Radiohead - Subterranean Homesick Alien",
+      "Bob Dylan - Subterranean Homesick Blues",
+      "Bob Dylan - Not Dark Yet",
+      "Jim Croce - Operator (That's Not the Way It Feels)",
+      "Jim Croce - Thursday",
+      "Jim Croce - Time in a Bottle",
+      "Jim Croce - Steel Rail Blues",
+      "Jim Croce - New York's Not My Home",
+      "Jim Croce - Age"
+    ]
+  },
+  {
     title: "Harry Styles & Boogie Music",
     date: "2026-03-04",
-    description: "",
+    description: "Harry Styles, famously of One Direction, gets linked to Bob Dylan by way of David Bowie, who wrote a whole song for Bob. Then we get jamming: a second half of songs you just want to dance to, from Madonna to Elvis (it really is murder on the dance floor when Elvis is on).",
     artwork: "",
     tracks: [
       "MONOGATARI Series - Sutekimeppou",
@@ -38,7 +98,7 @@ const shows = [
   {
     title: "Stranger Things & The Travelling Wilburys",
     date: "2026-02-25",
-    description: "",
+    description: "We're not massive Stranger Things fans, but here we are. Finn Wolfhard leads to his favourite Beatle, George Harrison (on George's birthday, no less), and George leads straight to Bob. Then a mini documentary on the Wilburys, featuring some technical difficulties and far too much talking while the songs refused to play.",
     artwork: "",
     tracks: [
       "Pulp - Something Changed",
@@ -59,7 +119,7 @@ const shows = [
   {
     title: "Chappell Roan & Simon and Garfunkel",
     date: "2026-02-18",
-    description: "",
+    description: "Chappell Roan sang backing vocals for Olivia Rodrigo, Olivia has a song on a Hunger Games soundtrack, and Rachel Zegler listened to Joan Baez singing Don't Think Twice to get into character for that film. Hello, Bob. Then on to Simon and Garfunkel, two of my favourites, and their complicated friendship with Dylan.",
     artwork: "",
     tracks: [
       "Chappell Roan - The Subway",
@@ -82,7 +142,7 @@ const shows = [
   {
     title: "Geese",
     date: "2026-02-11",
-    description: "",
+    description: "Starting from the song that gave ZoeOnZoe its name, we go from Geese to New Radicals, whose lyrics lead to Courtney Love, then Nirvana and John Lennon. Lennon sings that he doesn't believe in Zimmerman, which is Bob Dylan's real name. Job done, with time left for some Taylor Swift and Tangled Up in Blue.",
     artwork: "",
     tracks: [
       "Bob Dylan - One of Us Must Know (Sooner or Later)",
@@ -149,6 +209,39 @@ function addVinyl(parent) {
   });
 }
 
+// A hand-drawn star: a filled shape, then a looser second pen stroke round it.
+const starArt = `<svg viewBox="0 0 200 200" aria-hidden="true">
+<path class="fill" d="M99 6Q117 27 139 50Q166 61 195 73Q180 100 162 126Q163 154 158 186Q128 180 101 172Q72 179 41 185Q41 155 36 126Q19 101 5 75Q33 63 61 50Q79 29 99 6Z"/>
+<path d="M95 13Q120 30 136 55Q169 60 190 79Q173 101 167 124Q158 157 161 180Q130 183 98 167Q74 184 46 180Q37 154 42 122Q24 98 10 70Q38 66 58 53Q84 33 104 10"/>
+</svg>`;
+
+// The "Read more" button and the star-shaped pop-up holding the description.
+function addDescription(panel, show) {
+  const button = addElement(panel, "button", "button read-more", "Read more \u2605");
+  button.type = "button";
+  button.setAttribute("aria-haspopup", "dialog");
+
+  const popup = addElement(panel, "dialog", "star-popup");
+  popup.setAttribute("aria-label", "About " + show.title);
+  popup.innerHTML = starArt; // fixed drawing above; show text is added with textContent
+  const note = addElement(popup, "div", "star-note");
+  addElement(note, "p", "", show.description);
+  const close = addElement(note, "button", "star-close", "close \u00d7");
+  close.type = "button";
+
+  // Peel the sticker off first, then really close. With animations off, close at once.
+  const peel = () => {
+    popup.classList.add("closing");
+    if (!popup.getAnimations().length) popup.close();
+  };
+  button.addEventListener("click", () => popup.showModal());
+  close.addEventListener("click", peel);
+  popup.addEventListener("click", event => { if (!note.contains(event.target)) peel(); });
+  popup.addEventListener("cancel", event => { event.preventDefault(); peel(); }); // Esc key
+  popup.addEventListener("animationend", () => { if (popup.classList.contains("closing")) popup.close(); });
+  popup.addEventListener("close", () => popup.classList.remove("closing"));
+}
+
 // Builds the panel for one show.
 function makeShow(show, number) {
   const panel = document.createElement("article");
@@ -165,7 +258,7 @@ function makeShow(show, number) {
   addElement(panel, "p", "show-number", "Show " + String(number).padStart(2, "0"));
   addElement(panel, "h3", "", show.title);
   addElement(panel, "p", "show-date", formatDate(show.date));
-  if (show.description) addElement(panel, "p", "", show.description);
+  if (show.description) addDescription(panel, show);
 
   if (show.tracks && show.tracks.length > 0) {
     addElement(panel, "h4", "", "Tracklist");
