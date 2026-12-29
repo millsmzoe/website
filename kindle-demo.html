@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Bumble Bee dashboard (example)</title>
+  <!-- Stands alone on purpose: the Kindle's browser is old, so tables instead of flexbox, and no shared CSS or scripts. -->
+  <style>
+    @font-face { font-family: Press; src: url(fonts/press-start-2p-latin-400-normal.woff2) format('woff2'), url(fonts/press-start-2p-latin-400-normal.woff) format('woff'); }
+    @font-face { font-family: Terminal; src: url(fonts/vt323-latin-400-normal.woff2) format('woff2'), url(fonts/vt323-latin-400-normal.woff) format('woff'); }
+    * { -webkit-box-sizing: border-box; box-sizing: border-box; margin: 0; padding: 0; }
+    body { max-width: 536px; margin: 0 auto; padding: 8px; background: #fff; color: #000; font: 21px/1 Terminal, monospace; }
+    table { width: 100%; border-collapse: collapse; }
+    td { vertical-align: middle; }
+    canvas { display: block; }
+    h1, h2 { font: 9px Press, monospace; }
+    h2 { display: inline-block; background: #000; color: #fff; padding: 5px 7px; margin-bottom: 6px; }
+    .top { border-bottom: 3px dotted #000; font: 9px Press, monospace; }
+    .top td { padding: 2px 2px 7px; }
+    .bubble { border: 3px solid #000; padding: 10px; }
+    .hello { font: 14px/1.5 Press, monospace; margin-bottom: 7px; }
+    .box { border: 3px solid #000; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px #000; padding: 10px 12px; margin-top: 7px; }
+    .temp { font: 30px Press, monospace; padding-left: 10px; white-space: nowrap; }
+    li { list-style: none; border-top: 2px dotted #000; padding: 5px 0; }
+    .listen { display: inline-block; border: 3px solid #000; box-shadow: 3px 3px #000; padding: 11px; font: 10px Press, monospace; white-space: nowrap; }
+    .pair td { vertical-align: top; }
+    .pair .box { height: 96px; }
+    .battery { width: 58px; height: 28px; border: 3px solid #000; padding: 2px; }
+    .battery div { width: 24%; height: 100%; background: #000; }
+    #garden { width: 100%; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <table class="top"><tr>
+    <td id="date"></td><td align="center">* EXAMPLE ONLY *</td><td id="time" align="right"></td>
+  </tr></table>
+
+  <table><tr>
+    <td width="180"><canvas id="bee" width="170" height="140" role="img" aria-label="Bumble Bee"></canvas></td>
+    <td><div class="bubble"><div class="hello">Bzz!<br>Hello Zoe</div>Chilly one. Take a coat!</div></td>
+  </tr></table>
+
+  <div class="box"><h2>WEATHER · WORTHING</h2><table><tr>
+    <td width="96"><canvas id="sun" width="96" height="72" role="img" aria-label="Sun and cloud"></canvas></td>
+    <td class="temp">7°C</td>
+    <td align="right">Sunny spells<br>Rain 20%<br>Wind 14 mph</td>
+  </tr></table></div>
+
+  <div class="box"><h2>NEWS &amp; WARNINGS</h2><ul>
+    <li>■ Your top UK headline goes here</li>
+    <li>■ A robotics or aerospace story</li>
+    <li>■ Weather warnings show up here</li>
+  </ul></div>
+
+  <div class="box"><h2>SONG OF THE DAY</h2><table><tr>
+    <td width="56"><canvas id="note" width="44" height="44"></canvas></td>
+    <td>Song title<br>Artist name</td>
+    <td align="right"><span class="listen">LISTEN ▶</span></td>
+  </tr></table></div>
+
+  <table class="pair"><tr>
+    <td width="60%" style="padding-right:4px"><div class="box"><h2>REMINDER</h2><div>Coursework due<br>in 3 days</div></div></td>
+    <td style="padding-left:3px"><div class="box"><h2>BATTERY</h2><table><tr>
+      <td width="68"><div class="battery"><div></div></div></td><td>24%</td>
+    </tr></table></div></td>
+  </tr></table>
+
+  <canvas id="garden" width="520" height="40"></canvas>
+
+  <!-- Old-style JavaScript only (var, no arrows). Only the date and time are real. -->
+  <script>
+  (function () {
+    var c;
+    function pen(id, scale) {
+      c = document.getElementById(id).getContext('2d');
+      c.scale(scale, scale);
+    }
+    function px(x, y, colour, w, h) {
+      c.fillStyle = colour || '#000';
+      c.fillRect(x, y, w || 1, h || 1);
+    }
+    function dots(list, colour, w, h) {
+      for (var i = 0; i < list.length; i++) { px(list[i][0], list[i][1], colour, w, h); }
+    }
+    function ellipse(cx, cy, rx, ry, fill) {
+      function inside(x, y) { return Math.pow((x - cx) / rx, 2) + Math.pow((y - cy) / ry, 2) <= 1; }
+      for (var y = 0; y < 40; y++) {
+        for (var x = 0; x < 40; x++) {
+          if (inside(x, y)) {
+            px(x, y, inside(x - 1, y) && inside(x + 1, y) && inside(x, y - 1) && inside(x, y + 1) ? fill(x, y) : '#000');
+          }
+        }
+      }
+    }
+    function white() { return '#fff'; }
+
+    pen('bee', 5);
+    ellipse(17, 7, 5, 6, white);
+    ellipse(25, 7, 5, 6, function (x, y) { return (x + y) % 4 ? '#fff' : '#aaa'; });
+    ellipse(17, 18, 13, 9, function (x) { return (x >= 19 && x <= 21) || (x >= 25 && x <= 27) ? '#000' : '#fff'; });
+    dots([[9, 16], [14, 16]], '#000', 2, 3);
+    dots([[9, 16], [14, 16]], '#fff');
+    dots([[10, 21], [11, 22], [12, 22], [13, 21]]);
+    dots([[7, 20], [16, 20]], '#999', 2);
+    dots([[10, 9], [9, 8], [8, 7], [7, 6], [16, 9], [16, 8], [15, 7], [15, 6]]);
+    dots([[6, 4], [14, 4]], '#000', 2, 2);
+    px(30, 18, '#000', 3);
+    px(30, 17, '#000', 1, 3);
+    dots([[13, 27], [20, 27]], '#000', 2);
+    dots([[32, 23], [33, 25], [31, 27]]);
+
+    pen('sun', 4);
+    ellipse(9, 7, 4.5, 4.5, white);
+    dots([[9, 0], [9, 14], [2, 7], [16, 7], [4, 2], [14, 2], [4, 12]], '#000', 1, 2);
+    ellipse(15, 13, 8, 4, function () { return '#ccc'; });
+
+    pen('note', 4);
+    px(3, 1, '#000', 7, 2);
+    px(3, 1, '#000', 1, 8);
+    px(9, 1, '#000', 1, 7);
+    px(1, 8, '#000', 3, 3);
+    px(7, 7, '#000', 3, 3);
+
+    pen('garden', 4);
+    px(0, 9, '#000', 130);
+    for (var x = 4; x < 126; x += 14) {
+      var y = 1 + (x % 3);
+      px(x + 1, y + 3, '#000', 1, 8);
+      dots([[x, y + 1], [x + 1, y], [x + 2, y + 1], [x + 1, y + 2], [x + 2, 7], [x + 7, 8]]);
+      px(x + 9, 7, '#000', 1, 2);
+    }
+
+    function clock() {
+      var now = new Date();
+      var days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      var months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      function two(n) { return (n < 10 ? '0' : '') + n; }
+      document.getElementById('date').innerHTML = days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()];
+      document.getElementById('time').innerHTML = two(now.getHours()) + ':' + two(now.getMinutes());
+    }
+    clock();
+    setInterval(clock, 60000);
+  }());
+  </script>
+</body>
+</html>
