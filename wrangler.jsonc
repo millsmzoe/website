@@ -2,6 +2,11 @@
 {
   "name": "website",
   "compatibility_date": "2026-12-17",
+  // The site's own address. Cloudflare makes the DNS record and certificate on deploy.
+  "routes": [{ "pattern": "millz.org", "custom_domain": true }],
+  // Setting routes turns these two off by default; branch previews need them.
+  "workers_dev": true,
+  "preview_urls": true,
   "observability": { "enabled": true },
   "assets": { "directory": ".", "not_found_handling": "404-page" }
 }
